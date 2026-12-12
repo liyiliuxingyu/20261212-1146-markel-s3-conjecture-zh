@@ -1,0 +1,244 @@
+\section{引言}
+
+一个有限群称为\emph{反齐性的}，如果从其共轭类到其大小的映射是单射。Markel 问：\(S_3\) 是否是唯一具有此性质的非平凡有限群 \cite{markel}。该问题是\emph{《库罗夫卡笔记本》}中的问题~16.3 \cite{kourovka}。Zhang \cite{zhang} 以及 Kn\"orr、Lempken 和 Thielcke \cite{knorr} 解决了可解情形。Arad、Muzychuk 和 Oliver \cite{amo} 对极小反例得到了结构性的限制。Zhou 和 Gorshkov \cite{zhou} 解决了群阶的所有素因子都属于 \(\{2,3,5\}\) 的情形。
+
+\begin{theorem}\label{thm:main}
+设 \(G\) 为有限群。若 \(G\) 的任意两个不同的共轭类大小互不相同，则 \(G\cong 1\) 或 \(G\cong S_3\)。反之，\(1\) 与 \(S_3\) 都具有此性质。
+\end{theorem}
+
+证明按照极小反例的阶的最大素因子来划分各种可能情形。有两个事实把共轭类与其商的结构联系起来。Hall 补群引理通过在原中心化子内部识别出一个较小的反齐性群，来约束一个商中心化子。关于商类之上的类的倒数恒等式，则把商中某个事件的概率与原群中由中心化子阶所能提供的概率相比较。
+
+这些事实服务于不同的情形。当最大素数较大时，交错主因子迫使对数矩变大。对其余的素数，对基座及其自同构的限制把可能的中心化子阶归结为显式的倒数和比较。商为 \(S_7\) 的情形通过对可解根的作用来解决。第~\ref{sec:mainproof} 节综合各排除命题来证明定理~\ref{thm:main}。
+
+第~\ref{sec:ai-verification} 节描述 ChatGPT 的使用与验证流程。其中包含对 \(S_8\) 的一个比较，它可以直接由轮换分拆检验。附录~\ref{sec:certificate} 给出精确的不等式，并说明如何从显式的置换群重构例外类的数据。
+
+\section{关于中心化子的预备结果}\label{sec:minimal}
+
+对有限群 \(G\) 与 \(g\in G\)，当所在群明确时记 \(d(g)=|C_G(g)|\)。我们用 \([g]_G\) 表示 \(g\) 的共轭类，并记 \(g^x=x^{-1}gx\)。
+对正整数 \(a\)，用 \(\pi(a)\) 表示其素支撑，用 \(v_r(a)\) 表示其 \(r\) 进赋值。对有限群 \(X\)，记 \(\pi(X)=\pi(|X|)\)。\(a\) 的 \(\mathcal P\)-部分为 \(a_{\mathcal P}=\prod_{r\in\mathcal P}r^{v_r(a)}\)。
+对素数集合 \(\mathcal P\)，用 \(O_{\mathcal P}(G)\) 表示 \(G\) 的阶的素支撑含于 \(\mathcal P\) 的最大正规子群。商 \(G/O_{\mathcal P}(G)\) 没有非平凡的正规 \(\mathcal P\)-子群，因为这样的子群的原像仍是正规 \(\mathcal P\)-子群。
+对素数 \(p\)，用 \(p^+\) 表示 \(p\) 之后的下一个素数。
+
+\begin{lemma}[有理性与合成因子]\label{lem:rational}
+设 \(G\) 为有限反齐性群，\(Q\) 为 \(G\) 的任一商，包括 \(G\) 本身。则 \(Q\) 是有理群。\(Q\) 的每个阿贝尔合成因子的阶为 \(2,3\) 或 \(5\)。\(Q\) 的每个非阿贝尔合成因子同构于某个交错群 \(A_n\)（\(n\ge5\)），或同构于下列各群之一：
+\[
+ \PSp_4(3),\quad \Sp_6(2),\quad
+ \Omega_8^+(2),\quad \PSL_3(4),\quad \PSU_4(3).
+\]
+所列出的五个群的素因子至多为 \(7\)。对此表中的每个非阿贝尔单群（包括交错群），其外自同构群的素支撑含于 \(\{2,3\}\)。特别地，\(\pi(\Rad(Q))\subseteq\{2,3,5\}\)。
+\end{lemma}
+
+\begin{proof}
+若 \(\gcd(u,|g|)=1\)，则 \(g\) 与 \(g^u\) 生成同一个循环群。它们的中心化子相等。因此它们的共轭类大小相等，于是反齐性迫使 \(g\) 与 \(g^u\) 共轭。这正是\emph{有理群}的幂刻画。它与全部特征值的有理性一致，因为对应于 \(u\) 的分圆 Galois 自同构把 \(\chi(g)\) 送到 \(\chi(g^u)\)，而不可约特征标分离共轭类。对于 \(G\) 的商 \(Q\) 与 \(\bar g\in Q\)，选取一个提升 \(g\)。由于对除数而言单位群上的约化映射是满射，每个与 \(|\bar g|\) 互素的指数都模 \(|\bar g|\) 同余于某个与 \(|g|\) 互素的指数。因此有理性传递到 \(Q\)。
+
+关于阿贝尔合成因子的结论，可由对 \(Q\) 应用 Guo、Liu 和 Xiong \cite[定理~1.1]{guo} 得到。\(\Rad(Q)\) 的合成因子出现在这些阿贝尔因子之中。非阿贝尔合成因子的列表是 Feit 和 Seitz 的定理 \cite[定理~B]{feit}。
+
+阶与外自同构的断言由所列单群的阶与自同构群得到 \cite{feit,atlas}。
+\end{proof}
+
+\begin{lemma}[中心的 Hall 补群]\label{lem:hall}
+设 \(G\) 为有限反齐性群，且在既不同构于 \(1\) 也不同构于 \(S_3\) 的有限反齐性群中阶最小。
+设 \(T\lhd G\)，记 \(Q=G/T\)，并取阶为 \(m>1\) 的元素 \(x_0\in Q\)，满足 \(\gcd(m,|T|)=1\)。若
+\[
+   |C_Q(x_0)|_{\pi(m)}=m,
+\]
+则 \(x_0\) 可提升为元素 \(x\in G\)，其阶为 \(m\)。
+对于这样的提升，
+\[
+ C_G(x)=\langle x\rangle\times H,\qquad H\cong 1
+ \ \text{or}\ S_3 .
+\]
+映射 \(C_G(x)\to C_Q(x_0)\) 是满射，且
+\(H/C_T(x)\cong C_Q(x_0)/\langle x_0\rangle\)。
+\end{lemma}
+
+\begin{proof}
+设 \(K\) 为 \(\langle x_0\rangle\) 在 \(G\) 中的原像。
+子群 \(T\) 是 \(K\) 的正规 Hall 子群，故 Schur--Zassenhaus 给出一个同构地映入 \(\langle x_0\rangle\) 的补群。取该补群中映到 \(x_0\) 的元素 \(x\)。若 \(gT\in C_Q(x_0)\)，则 \(\langle x^g\rangle\) 与 \(\langle x\rangle\) 都是 \(T\) 在 \(K\) 中的补群。
+由于商是循环群，它们由 \(T\) 中某个元素共轭。取 \(t\in T\) 使得 \(\langle x^{gt}\rangle=\langle x\rangle\)。
+元素 \(x^{gt}\) 与 \(x\) 有相同的像 \(x_0\)，而 \(\langle x\rangle\) 上的映射是单射。因此 \(x^{gt}=x\)。
+这证明了中心化子映射是满射。
+
+其核 \(C_T(x)\) 的阶与 \(m\) 互素。因此 \(|C_G(x)|_{\pi(m)}=m\)。子群 \(\langle x\rangle\) 是 \(C_G(x)\) 的中心 Hall 子群，故 Schur--Zassenhaus 给出补群 \(H\)。中心性给出直积。
+对 \(u\in H\)，\(xu\) 的交换因子 \(x,u\) 的阶互素，且它们都是 \(xu\) 的幂。由此可得
+\[
+ C_G(xu)=C_G(x)\cap C_G(u)=\langle x\rangle\times C_H(u).
+\]
+设 \(u,v\in H\) 在 \(H\) 中的中心化子阶相同。
+则 \(xu\) 与 \(xv\) 在 \(G\) 中的中心化子阶相同。
+把 \(xu\) 送到 \(xv\) 的共轭元必须把 \(\pi(m)\)-部分 \(x\) 送到自身，并把 \(u\) 送到 \(v\)。
+它属于 \(\langle x\rangle\times H\)，而其中的循环因子平凡地作用于 \(H\)。因此 \(u,v\) 在 \(H\) 中共轭。
+这证明 \(H\) 是反齐性的。由于 \(m>1\)，它的阶小于 \(G\)，故 \(H\cong1\) 或 \(S_3\)。
+
+从 \(H\) 到 \(C_Q(x_0)/\langle x_0\rangle\) 的映射的核为 \(C_T(x)\)。事实上，\(H\) 中映入 \(\langle x_0\rangle\) 的元素像平凡，因为其阶与 \(m\) 互素。反之，\(C_T(x)\) 的阶与 \(m\) 互素，因而含于 \(H\) 中。
+\end{proof}
+
+\(S_3\) 的商为 \(1,C_2,S_3\)。因此该引理排除了任何满足其阶假设、而 \(C_Q(x_0)/\langle x_0\rangle\) 不在该列表中的 \(x_0\)。
+例如，\(S_7\) 中的一个 \(5\)-轮换的中心化子为 \(C_5\times S_2\)。若 \(5\nmid |T|\)，则补群必为 \(S_3\)，因为其商为 \(C_2\)，而其核 \(C_T(x)\) 是 \(3\) 阶子群。我们将对 \(T=R\) 使用这个例子。
+
+\begin{lemma}[在基座上的作用]\label{lem:socle}
+设 \(Q\) 为满足 \(\Rad(Q)=1\) 的有限群，并记 \(N=\Soc(Q)\)。
+则 \(N\) 是非阿贝尔单群的直积，且共轭作用把 \(Q\) 等同于 \(\Aut(N)\) 的一个包含 \(\Inn(N)=N\) 的子群。
+在此等同下，\(Q\) 是其在 \(\Aut(N)/N\) 中的像的原像。\(Q/N\) 的因子轮换作用的核嵌入到 \(N\) 的各个单因子的外自同构群的乘积中。
+\end{lemma}
+
+\begin{proof}
+若有限群 \(Q\) 有平凡的可解根，则其极小正规子群是非阿贝尔单群的乘积。它们的乘积就是基座 \(N=\Soc(Q)\)。不同的极小正规子群彼此交换，因此 \(N\) 本身是非阿贝尔单群的直积。它在 \(Q\) 中的中心化子平凡。否则该中心化子作为正规子群，会在 \(N\cap C_Q(N)=Z(N)=1\) 中包含 \(Q\) 的一个极小正规子群。于是共轭作用把 \(Q\) 嵌入 \(\Aut(N)\)，其中 \(N\) 与 \(N\) 的内自同构群等同。由于 \(Q\) 包含 \(N\)，它是其在 \(\Aut(N)/N\) 中像的完全原像。自同构置换同构的因子。\(\Aut(N)/N\) 上因子轮换作用的核含于各因子的外自同构群的乘积中。
+\end{proof}
+
+\begin{corollary}[一次幂出现的素数]\label{cor:firstpower}
+设 \(G\) 为有限反齐性群，且在既不同构于 \(1\) 也不同构于 \(S_3\) 的有限反齐性群中阶最小。
+记 \(R=\Rad(G)\)。若 \(r\ge7\) 为素数且 \(v_r(|G|)=1\)，则 \(G/R\) 是几乎单的，且其基座的阶被 \(r\) 整除。
+\end{corollary}
+
+\begin{proof}
+记 \(Q=G/R\)，\(N=\Soc(Q)\)。由引理~\ref{lem:rational}，\(r\nmid |R|\)，故 \(v_r(|Q|)=1\)。引理~\ref{lem:socle} 适用于 \(Q\)。每个阶为 \(r\) 的元素 \(x_0\in Q\) 都满足 \(|C_Q(x_0)|_{\{r\}}=r\)。由引理~\ref{lem:hall}，\(C_Q(x_0)/\langle x_0\rangle\) 的阶至多为 \(6\)。
+
+首先设 \(r\mid |N|\)。取某个单因子中阶为 \(r\) 的元素 \(x_0\)。其他每个因子都与 \(x_0\) 交换，并且与 \(\langle x_0\rangle\) 之交平凡。因此它会嵌入一个阶至多为 \(6\) 的群中，这是不可能的。于是 \(N\) 只有一个因子。
+
+若 \(r\nmid |N|\)，则阶为 \(r\) 的元素 \(x_0\) 必须在各因子上非平凡地作用。事实上，模 \(N\) 保持因子的 \(r\) 阶元素会给出外自同构群乘积中的这样的元素，而 \(r\ge7\) 排除了这一点。选取各因子上的一个 \(r\)-轮换。绕该轮换一周后，坐标同构的乘积为恒等，因为 \(x_0^r=1\)。因此第一因子的每个元素都通过沿轮换的传输决定一个 \(x_0\)-不动元组。这些元组在 \(C_N(x_0)\) 中构成一个非阿贝尔单群的拷贝。由于 \(x_0\notin N\)，它嵌入 \(C_Q(x_0)/\langle x_0\rangle\)，这又是矛盾。
+\end{proof}
+
+\begin{lemma}[商类之上的共轭类]\label{lem:fibers}
+设 \(G\) 有限，\(T\lhd G\)，\(Q=G/T\)，\(g\in G\)。
+记 \(g_0=gT\)。则
+\begin{equation}\label{eq:fiber}
+ \sum_{\substack{[u]_G\\ uT\in[g_0]_Q}}\frac{1}{d(u)}
+ =\frac{1}{|C_Q(g_0)|}.
+\end{equation}
+特别地
+\[
+ |g_0|\mid d(g),\qquad |C_Q(g_0)|\le d(g),
+ \qquad d(g)\mid |T|\,|C_Q(g_0)|.
+\]
+\end{lemma}
+
+\begin{proof}
+\(Q\) 的一个共轭类的原像具有该类在 \(Q\) 中的概率，因为各元素上的纤维大小均为 \(|T|\)。该原像是 \(G\) 的若干共轭类之并，而类 \([u]_G\) 的概率为 \(1/d(u)\)。这证明了 \eqref{eq:fiber}。其对 \([g]_G\) 的求和项给出 \(d(g)\ge |C_Q(g_0)|\)。映射 \(C_G(g)\to C_Q(g_0)\) 的核为 \(C_T(g)\)，故 \(d(g)\mid |T|\,|C_Q(g_0)|\)。最后 \(|g_0|\mid |g|\mid d(g)\)。
+\end{proof}
+
+作为 \eqref{eq:fiber} 的一个例子，考虑 \(S_3\to S_3/A_3=C_2\)。
+商中的恒等类概率为 \(1/2\)。
+\(S_3\) 的恒等类与 \(3\)-轮换类位于其上方，合起来贡献 \(1/6+1/3=1/2\)。另一个商类的上方是对换类，贡献 \(1/2\)。两个商类的大小相同。
+
+对素支撑 \(\mathcal P\) 与上界
+\(e_r\in\mathbb{Z}_{\ge0}\cup\{\infty\}\)，定义
+\[
+ \mathcal D(\mathcal P,e)=
+   \{d\ge1:\pi(d)\subseteq\mathcal P,\ v_r(d)\le e_r\},
+ \qquad
+ Z(\mathcal P,e)=\prod_{r\in\mathcal P}\sum_{j=0}^{e_r}r^{-j}.
+\]
+未指明的指数上界为 \(\infty\)。该集合中每个 \(d\) 对应于乘积中指数的一种选择。
+因此 \(Z(\mathcal P,e)=\sum_{d\in\mathcal D(\mathcal P,e)}1/d\)。
+记 \(\mathcal P_p=\{r\le p:r\text{ prime}\}\) 与
+\(Z(p)=Z(\mathcal P_p,\infty)\)。
+
+\begin{lemma}[倒数上界]\label{lem:reciprocal}
+设 \(G\) 为有限反齐性群，\(g\) 在 \(G\) 中均匀分布，且 \(E\subseteq G\)。假定 \(\mathcal D\) 是正整数集合，使得当 \(g\in E\) 时 \(d(g)\in\mathcal D\)。则
+\begin{equation}\label{eq:event}
+    \Prob(g\in E)\le \sum_{d\in\mathcal D}\frac1d.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+分母为 \(d\) 的类对 \(E\) 的概率的贡献至多为 \(1/d\)，即使该类只有一部分属于 \(E\)。反齐性保证每个分母至多对应一个类。
+\end{proof}
+
+特别地，对于 \(Q=G/T\) 中的事件，可以把它在 \(Q\) 中的概率与把 \eqref{eq:event} 应用于其在 \(G\) 中的原像所得的结果相比较。引理~\ref{lem:fibers} 给出该原像的分母所受的限制。
+
+当自同构 \(g_0\) 置换直积 \(N\) 的各因子时，沿各因子之间的同构依次前进，直到返回第一个因子。我们称它们的复合为\emph{返回自同构}。例如，当 \(g_0\) 通过 \((x,y)\mapsto(\beta(y),\alpha(x))\) 作用在 \(S\) 的两个拷贝上时，其平方在第一因子上由 \(\beta\alpha\) 作用。不动元组形如 \((x,\alpha(x))\)，其中 \(x\in C_S(\beta\alpha)\)。这同时给出了作用的阶与不动元组的个数。
+
+\begin{lemma}[由因子轮换得到的中心化子]\label{lem:cycles}
+设 \(G\) 有限，\(T\lhd G\)，且 \(Q=G/T\) 非平凡、\(\Rad(Q)=1\)。记 \(N=\Soc(Q)\)。对 \(g\in G\) 记 \(g_0=gT\)。在 \(g_0\) 作用于 \(N\) 的各单因子所得的轮换 \(i\) 上，设其长度为 \(\ell_i\)。设 \(\alpha_i\) 为在选定的初始因子 \(S_i\) 上的返回，并记
+\[
+ a_i=|\alpha_i|,\qquad b_i=\ord(\alpha_i\Inn(S_i)),\qquad
+ c_i=|C_{S_i}(\alpha_i)|,\qquad m=\lcm_i(\ell_i b_i).
+\]
+则
+\begin{align}
+ |g_0|&=\lcm_i(\ell_i a_i)\mid d(g),
+ & d(g)&\ge m\prod_i c_i. \label{eq:cycles}
+\end{align}
+对任意素数 \(r\nmid |T||Q/N|\)，有
+\(v_r(d(g))\le\sum_i v_r(c_i)\)。
+有 \(c_i\ge2\)、\(b_ic_i\ge3\)，且若 \(9\mid |S_i|\)，则
+\(b_ic_i\ge4\)。对 \(n\ge7\) 的 \(S_i=A_n\)，还有
+\begin{equation}\label{eq:alt}
+    c_i\ge (n-1)/2,\qquad b_ic_i\ge n-3.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+在某个因子轮换上为平凡的幂，必须先把每个因子移回自身，故其指数是 \(\ell_i\) 的倍数。幂 \(\ell_i\) 在起始因子上由 \(\alpha_i\) 作用，在其余每个因子上由一个共轭作用给出。于是在该轮换上的阶为 \(\ell_i a_i\)。取最小公倍数即得 \(|g_0|\)。在 \(\Aut(N)/N\) 中，同样的推理使用外自同构，给出 \(|g_0N|=m\)。
+
+轮换 \(i\) 上的不动元组由 \(\alpha_i\) 在 \(S_i\) 中的不动点唯一确定。由于各轮换互不相交，\(|C_N(g_0)|=\prod_i c_i\)。\(Q\) 中的中心化子以该群为核映入 \(Q/N\)，其像包含 \(\langle g_0N\rangle\)。因此
+\[
+    |C_Q(g_0)|\ge |g_0N|\,|C_N(g_0)|=m\prod_i c_i .
+\]
+若 \(r\nmid|Q/N|\)，则其 \(r\) 进赋值等于 \(|C_N(g_0)|\) 的相应赋值。结合该不等式以及 \eqref{eq:fiber} 之后的整除性，这些事实证明了关于 \(d(g)\) 的断言。
+
+由 Rowley 定理 \cite{rowley}，非阿贝尔单群的每个自同构都有非平凡的不动点。因此 \(c_i\ge2\)。为在 \(b_i=1\) 时改进 \(b_i c_i\)，设 \(s\in S_i\) 代表内返回。若 \(|C_{S_i}(s)|=r\in\{2,3\}\)，则 \(s\) 的阶为 \(r\)，且 \(C_{S_i}(s)=\langle s\rangle\)。对于包含 \(s\) 的 Sylow \(r\)-子群 \(P\)，由 \(1<Z(P)\le\langle s\rangle\) 推出 \(s\in Z(P)\)，故 \(P=\langle s\rangle\)。当 \(9\mid |S_i|\) 时，这对 \(r=3\) 不可能。对 \(r=2\)，阶为奇数二倍的群中的对合在正则作用下是奇置换。由此得到的非平凡符号同态与单性矛盾。若 \(b_i>1\)，则已有 \(b_ic_i\ge4\)。
+
+对于交错群的估计，利用 \(\Aut(A_n)=S_n\)，并记
+\(z=\prod_j j^{m_j}m_j!\) 为返回置换的对称中心化子阶。此公式计算各轮换的旋转以及每个长度 \(j\) 的 \(m_j\) 个轮换的置换。若恰有 \(f\) 个不动点且
+\(u=n-f>0\)，则非平凡轮换长度之积至少为它们之和 \(u\)。因此 \(z\ge f!u\ge n-1\)。
+这里 \(u\ge2\)，且当 \(f\ge2\) 时最后一个不等式由 \((f!-1)u\ge f-1\) 得到。恒等元有 \(z=n!\)。
+由于 \(c_i\ge z/2\)，这证明了第一个界。
+
+若返回为奇置换，则 \(b_i=2\)，\(b_i c_i=z\)。
+若返回为偶置换且其对称中心化子只含偶置换，则同样 \(b_ic_i=z\)。否则返回为偶置换，\(b_i=1\)，\(c_i=z/2\)。我们在最后这种情形证明
+\(z\ge2(n-3)\)。若存在偶的轮换长度，则至少有两个偶轮换。把非平凡轮换长度分成两组，每组的和至少为 \(2\)，并记其和为 \(a,b\)。
+乘积至少为 \(ab\ge2(u-2)\)。故
+\(z\ge 2 f!(u-2)\ge2(n-3)\)，因为 \(u\ge4\)。
+若所有轮换长度都是奇数，则中心化子中的奇元素必须交换等长的轮换。某个长度 \(j>1\) 重复出现时，\(z\ge2f!u\)。
+若只有长度 \(1\) 重复出现，则 \(f\ge2\) 且当 \(u>0\) 时
+\(z\ge f!u\ge2(n-3)\)。恒等元满足同样的界。这证明了 \eqref{eq:alt}。
+\end{proof}
+
+\begin{corollary}[由因子轮换得到的求和界]\label{cor:cyclesum}
+设 \(G\) 有限，\(T\lhd G\)，且 \(Q=G/T\) 非平凡、\(\Rad(Q)=1\)。设 \(g\in G\)，并设 \(\ell_i,b_i,c_i\)
+为引理~\ref{lem:cycles} 中关于 \(gT\) 在 \(\Soc(Q)\) 上的因子轮换的数据。则
+\begin{equation}\label{eq:sumcycles}
+       d(g)\ge \sum_i\ell_i b_i c_i.
+\end{equation}
+更一般地，对因子轮换的每个非空集合 \(I\)，
+\[
+ d(g)\ge
+    \left(\sum_{i\in I}\ell_i b_i c_i\right)\prod_{i\notin I}c_i .
+\]
+\end{corollary}
+
+\begin{proof}
+对整数 \(c_i\ge2\)，乘积不小于和，这可由 \(a,b\ge2\) 时的 \(ab\ge a+b\) 归纳得到。
+只有一项时两者相等。由于对每个 \(j\) 有
+\(\lcm_i(\ell_i b_i)\ge\ell_j b_j\)，
+\eqref{eq:cycles} 给出所求的界，其中或对所有轮换求和，或只对 \(I\) 中的轮换求和。
+\end{proof}
+
+\begin{lemma}[素轮换元组的中心化子]\label{lem:markers}
+设 \(G\) 为有限反齐性群，且在既不同构于 \(1\) 也不同构于 \(S_3\) 的有限反齐性群中阶最小。
+设 \(T\lhd G\)，并假定 \(Q=G/T\) 满足 \(\Rad(Q)=1\) 与
+\(\Soc(Q)\cong A_n^h\)，其中 \(n\ge7\)、\(h\ge1\)。
+则不存在 \(h\) 个互不相同的奇素数 \(r_i\)，它们都与 \(|T|\) 互素，满足 \(n/2<r_i\le n\)，且至少有一个
+\(r_i\le n-4\)。
+\end{lemma}
+
+\begin{proof}
+取 \(x_0\in A_n^h\)，使其第 \(i\) 个坐标的分量是一个 \(r_i\)-轮换。其阶为 \(m=\prod_i r_i\)。由于各阶 \(r_i\) 互不相同，中心化自同构固定每个坐标。于是它在坐标 \(i\) 上的作用属于对称中心化子
+\(C_{r_i}\times S_{n-r_i}\)。由于每个 \(r_j>n/2\ge n-r_i\)，这些中心化子之积的阶的 \(\pi(m)\)-部分为 \(m\)。由此并结合 \(\langle x_0\rangle\le C_Q(x_0)\)，可得
+\(|C_Q(x_0)|_{\pi(m)}=m\)。
+对于满足 \(n-r_i\ge4\) 的那个坐标，未用点上的子群 \(A_{n-r_i}\) 含于 \(C_N(x_0)\) 且与
+\(\langle x_0\rangle\) 之交平凡。其阶至少为 \(12\)。
+这与引理~\ref{lem:hall} 中
+\(|C_Q(x_0)/\langle x_0\rangle|\) 的上界 \(6\) 矛盾。
+\end{proof}
+
+\begin{lemma}[分裂交错类中的互素幂]\label{lem:splits}
+设 \(n\ge5\)，\(z\in A_n\) 的轮换长度互不相同且均为奇数，其中把不动点视为长度 \(1\) 的轮换。假设其中一个长度为奇素数 \(r\)，且其余每个长度都与 \(r\) 互素。则 \(z\) 的 \(S_n\)-类分裂为两个 \(A_n\)-类，且某个指数与 \(|z|\) 互素的幂可将它们互换。
+\end{lemma}
+
+\begin{proof}
+轮换长度互不相同且均为奇数的置换，其对称中心化子完全由偶置换组成，因此它的对称类在交错群中分裂。
+在长度为奇素数 \(r\) 的轮换上，用 \(\mathbb F_r\) 标记各点，使该轮换由加 \(1\) 平移作用。乘以模 \(r\) 的原根把该轮换共轭为某个互素的幂，并在非零点上作为一个 \((r-1)\)-轮换作用。该共轭元是奇置换。若其余长度都与 \(r\) 互素，则由中国剩余定理，在 \(r\)-轮换上取同一个幂，而在其余轮换上取指数 \(1\)。这两个分裂类被该幂互换。
+\end{proof}

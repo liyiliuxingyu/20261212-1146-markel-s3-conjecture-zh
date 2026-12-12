@@ -1,0 +1,497 @@
+\documentclass[UTF8,11pt,openany]{ctexbook}
+\usepackage[a5paper,top=1.65cm,bottom=1.7cm,left=1.55cm,right=1.55cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\hypersetup{hidelinks,bookmarksnumbered=true,pdftitle={Markel S3 猜想：四篇文献译介与 Lean 代码核查},pdfauthor={DSH},pdfsubject={文献翻译与代码核查},pdfkeywords={Markel S3 conjecture, Lean, Kourovka Notebook, ah-group}}
+\linespread{1.18}
+\setlength{\parskip}{0.2em}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  mathescape=true,
+  frame=single,
+  framerule=0.2pt,
+  rulecolor=\color{gray!60},
+  xleftmargin=0.6em,
+  xrightmargin=0.6em,
+  aboveskip=0.6em,
+  belowskip=0.6em,
+  showstringspaces=false
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[LE,RO]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\ctexset{chapter/format=\centering\LARGE\bfseries}
+\newcommand{\tran}[1]{\begin{quote}\small #1\end{quote}}
+
+\begin{document}
+\sloppy
+
+\pagenumbering{roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{2.6cm}
+{\Huge\bfseries Markel $S_3$ 猜想\par}
+\vspace{0.7cm}
+{\LARGE 四篇文献译介与 Lean 代码核查\par}
+\vspace{1.6cm}
+{\large 文献链 \quad 摘要全译 \quad 代码定位\par}
+\vfill
+{\large 2026 年 12 月 12 日\par}
+\vspace{0.5cm}
+{\footnotesize 内部整理稿，非正式出版物。译文仅供研究参考。\par}
+\end{titlepage}
+
+\pagestyle{fancy}
+\tableofcontents
+
+\chapter*{阅读说明}
+\addcontentsline{toc}{chapter}{阅读说明}
+
+本报告整理 2026 年 12 月 12 日对以下四份文献的阅读与核查：
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.1em]
+\item M. Damele，\emph{A proof of Markel's $S_3$ conjecture}，arXiv:2612.05453v1（2026-12-03）；
+\item E. I. Khukhro、V. D. Mazurov（编），\emph{Unsolved Problems in Group Theory. The Kourovka Notebook}，第 21 版，arXiv:1401.0300v51（2026-11-30）；
+\item W. Zhou、I. Gorshkov，\emph{On $\{2,3,5\}$-groups with conjugacy classes of distinct sizes}，arXiv:2606.22244v1（2026-06-20）；
+\item R. Knörr、W. Lempken、B. Thielcke，\emph{The $S_3$-conjecture for solvable groups}，\emph{Israel J. Math.} \textbf{91} (1995), 61--76，DOI 10.1007/BF02761639。
+\end{itemize}
+
+四者构成同一条文献链：Kourovka Notebook 第 16.3 问题是问题的出处，1995 年 Knörr--Lempken--Thielcke 解决可解群情形，2026 年 Zhou--Gorshkov 解决 $\{2,3,5\}$ 群情形，2026 年 12 月 Damele 宣称解决一般情形。
+
+报告内容包括：题录、摘要全译、主定理、证明路线、关键段落；以及一个专项核查——这些文献是否附带 Lean 代码。
+
+\section*{译文标记}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.1em]
+\item 标题标「全译」的段落\emph{逐句}翻译原文；
+\item 标「译述」的段落是准确概括，不是逐句直译；
+\item 原文节标题译为中文，正文未逐句全译处均已注明；
+\item 文中 $\sharp$ 为原文标记，表示「AI 提出、未经数学家确认的解答」。
+\end{itemize}
+
+\section*{核查方法}
+
+下载三篇 arXiv 论文的 PDF、源码包与附件，用 \texttt{pdftotext} 抽取全文后检索 \texttt{Lean}、\texttt{lean4}、\texttt{Mathlib}、\texttt{formaliz}、\texttt{proof assistant} 等关键词；检查 Zhou--Gorshkov 给出的 GitHub 仓库内容；检查 Google DeepMind 的 \texttt{formal-conjectures} 仓库中的相关 Lean 文件及其提交历史。Springer 1995 年论文有付费墙，只取得 bibliographic 数据与 zbMATH 评论。
+
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{结论与文献链}
+
+\section{一句话结论}
+
+这四篇文献合起来是 Markel $S_3$ 猜想「问题 $\to$ 可解情形 $\to$ $\{2,3,5\}$ 情形 $\to$ 一般情形」的完整链条；\textbf{四篇论文本身都没有 Lean 代码}，唯一的 Lean 相关材料是 \texttt{formal-conjectures} 仓库中的\emph{陈述级}形式化：主定理处是 \texttt{sorry}，没有证明，且尚未收录 Damele 的结果。
+
+\section{文献链}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.15em]
+\item 1973 年，F. M. Markel 提出 $S_3$ 猜想：互异共轭类大小互不相同的非平凡有限群只能是 $S_3$（\emph{J. Algebra} \textbf{26} (1973), 69--74）。
+\item Kourovka Notebook 第 16.3 问题收录该猜想（提交者 Z. Arad）。
+\item 1994 年 J. Zhang、1995 年 R. Knörr--W. Lempken--B. Thielcke 独立证明\emph{可解群}情形。
+\item 2004 年 Z. Arad--M. Muzychuk--A. Oliver 给出极小反例的结构限制：非阿贝尔基座必须是特定群；若 $\pi(G)\not\subseteq\{2,3,5,7\}$ 则 Fitting 子群非平凡。
+\item 2026 年 6 月，W. Zhou--I. Gorshkov 证明 $\pi(G)\subseteq\{2,3,5\}$ 的 ah-群只有 $S_3$。
+\item 2026 年 12 月 3 日，M. Damele 宣称证明一般情形：极小反例的最大素因子 $p\ge 7$（用 Zhou--Gorshkov），再由对数矩与有限比较排除 $p\ge 17$ 与 $p=11,13$，最后处理 $p=7$ 导出矛盾。
+\end{enumerate}
+
+Damele 的参考文献同时引用了 Zhou--Gorshkov、Knörr--Lempken--Thielcke 与 Kourovka Notebook 第 16.3 问题；Zhou--Gorshkov 也引用了 1995 年的可解情形。四份文献彼此咬合，正好覆盖从问题到「完整证明」的全部环节。
+
+\section{Lean 核查结论}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+\item Damele 论文：无 Lean；附件是 Node.js 程序与 GAP 程序（精确算术验证有限比较），不是形式化证明。
+\item Zhou--Gorshkov 论文：无 Lean；计算用 GAP 4.15.1，代码在其 GitHub 仓库（18 个 GAP 代码文件）。
+\item Knörr--Lempken--Thielcke 1995：无代码附录（1995 年的纯理论论文）。
+\item Kourovka Notebook 第 21 版：321 页全书中没有 Lean/Mathlib/形式化相关字样；AI 解答以 $\sharp$ 标记并附预印本链接，没有 Lean 文件。
+\item 外部唯一相关 Lean 代码：\texttt{google-deepmind/formal-conjectures} 的 \texttt{ConjugacyClassSizes.lean}，只有陈述（主定理 \texttt{sorry}），没有证明；最后更新于 2026-09-18，早于 Damele 的论文。
+\end{itemize}
+
+\section{四篇文献一览}
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+文献 & 内容 & 论文内代码\\
+\midrule
+Damele & 一般情形（宣称） & Node.js + GAP\\
+Zhou--Gorshkov & $\{2,3,5\}$ 情形 & GAP\\
+Knörr--Lempken--Thielcke & 可解情形 & 无\\
+Kourovka Notebook & 问题集（16.3） & 无\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\chapter{Damele 2026：一般情形的证明}
+
+\section{题录}
+
+{\raggedright Marco Damele，\emph{A proof of Markel's $S_3$ conjecture}，arXiv:2612.05453v1 [math.GR]，2026 年 12 月 3 日提交，26 页；作者单位 University of Cagliari（意大利卡利亚里大学）。MSC 2020：20D06、20E45、20D60。关键词：共轭类大小、有理群、Markel 猜想、AI 辅助证明、精确验证。\par}
+
+\section{摘要（全译）}
+
+\tran{我们证明 Markel 的 $S_3$ 猜想。一个有限群，如果它的互异共轭类具有互不相同的基数，那么它要么是平凡群，要么同构于 $S_3$。在一个极小反例中，一个非平凡循环子群若是其自身中心化子的 Hall 子群，则它有一个阶不超过 6 的直接补群。我们把这个限制与有理群的合成因子、以及商类之上的类的概率恒等式结合起来。对数矩排除大素数。一个配套程序用精确算术检查有限比较；第二个 GAP 程序重构例外类数据，并检查容许的外自同构子群列表。我们说明 ChatGPT 如何参与该证明及其计算验证。}
+
+\section{定理 1（全译）}
+
+\tran{设 $G$ 为有限群。若 $G$ 的任意两个不同共轭类具有不同基数，则 $G\cong 1$ 或 $G\cong S_3$。反之，$1$ 与 $S_3$ 均具有此性质。}
+
+\section{证明路线}
+
+论文把极小反例按 $p=\max\pi(G)$ 分类，逐步排除：
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.15em]
+\item 由 Zhou--Gorshkov 的 $\{2,3,5\}$ 结果得 $p\ge 7$。
+\item 命题 14、18 排除 $p\ge 17$；命题 20 排除 $p=11,13$，于是只剩 $p=7$。
+\item 命题 27 给出 $v_7(|G|)=1$，与命题 33 矛盾，完成证明。
+\end{enumerate}
+
+论文第 9 节「主定理的证明」把上述排除命题合并为定理 1。中间各节分别处理：小中心化子与齐次交错基座（第 3 节）、对数矩与不小于 53 的素数（第 4 节）、素数 11 与 13（第 5 节）、素数 7 处的几乎单候选（第 6 节）、最大素数 7 与多个基座因子（第 7 节）、最大素数 7 的一次幂（第 8 节）。
+
+\section{核心引理（译述）}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.2em]
+\item \textbf{引理 2（有理性与合成因子）}：若 $G$ 是反齐性群（ah-群），则它的任意商 $Q$ 是有理群；$Q$ 的阿贝尔合成因子阶为 2、3 或 5；非阿贝尔合成因子为交错群 $A_n$（$n\ge 5$）或 $\mathrm{PSp}_4(3)$、$\mathrm{Sp}_6(2)$、$\Omega_8^{+}(2)$、$\mathrm{PSL}_3(4)$、$\mathrm{PSU}_4(3)$ 之一，且外自同构群的素因子属于 $\{2,3\}$。
+\item \textbf{引理 3（中心 Hall 补群）}：设 $G$ 是极小反例，$T\triangleleft G$，$Q=G/T$，取 $x_0\in Q$ 阶 $m>1$ 且 $\gcd(m,|T|)=1$。若 $|C_Q(x_0)|_{\pi(m)}=m$，则 $x_0$ 可提升为 $x\in G$，且 $C_G(x)=\langle x\rangle\times H$，其中 $H\cong 1$ 或 $S_3$。
+\item \textbf{引理 6（商类之上的类）}：对 $g\in G$、$g_0=gT$，有
+\[
+\sum_{\substack{[u]_G\\ uT\in[g_0]_Q}}\frac{1}{d(u)}=\frac{1}{|C_Q(g_0)|},
+\]
+其中 $d(u)=|C_G(u)|$。特别地 $|g_0|\mid d(g)$、$|C_Q(g_0)|\le d(g)$。
+\item \textbf{引理 7（倒数和上界）}：若 $g$ 在 $G$ 中均匀分布、$E\subseteq G$，且 $d(g)\in D$ 对所有 $g\in E$ 成立，则
+\[
+\Pr(g\in E)\le\sum_{d\in D}\frac{1}{d}.
+\]
+\item \textbf{引理 8（因子轮换的中心化子）}：$g_0$ 在基座单因子上的轮换长度为 $\ell_i$，返回自同构为 $\alpha_i$，令 $a_i=|\alpha_i|$、$b_i=\mathrm{ord}(\alpha_i\,\mathrm{Inn}(S_i))$、$c_i=|C_{S_i}(\alpha_i)|$、$m=\mathrm{lcm}_i(\ell_i b_i)$，则
+\[
+|g_0|=\mathrm{lcm}_i(\ell_i a_i)\mid d(g),\qquad d(g)\ge m\prod_i c_i .
+\]
+\end{itemize}
+
+\section{第 10 节：AI 协助与数学验证（节译）}
+
+\tran{\textbf{10.1 ChatGPT 的作用。}初始证明以及配套程序的初始实现，是由 ChatGPT（OpenAI）在与作者的交互式研究对话中生成的。协助涉及数学推理，包括归约到中心化子阶、以及由这些阶的必要条件构造有限检验。ChatGPT 还用于检查中间计算、开发 GAP 的第二实现，并把证明整理成带明确假设的陈述以及定理 1 的单独证明。}
+
+\tran{\textbf{10.2 有限比较的验证。}对每个计算情形，群论论证先指定可能的商、事件或构型集合、以及中心化子阶的必要限制。例如引理 6 给出商类之上各阶的一个整除关系、一个下界和一个素支撑限制；引理 7 再给出所选类或构型集合的概率上界。配套程序用整数和有理数枚举这些情形并检查所述不等式。对数比较使用附录 A.5 的有理区间。涉及流计算的情形先用浮点算术选出构型集合，再对其概率与相容分母之和做精确比较。源归档包含两个程序：Node.js 程序使用 CTblLib 的类数据；GAP 程序通过计算置换群中的共轭类重构各行，并独立枚举 $L_2$ 与 $U_2$ 的容许外自同构子群。合并运行检查两组输入一致，并验证有限不等式。}
+
+\tran{\textbf{10.3 商 $S_8$ 的精确检查。}考虑商 $Q=S_8$ 的情形。对循环分拆的公式给出所选类的中心化子阶，计算得 $P_Q(E)=251/384$；再用引理 6、7 给出的倒数和上界得 $\frac{3}{8}+\frac{1}{12}+\frac{1}{8}+\frac{1}{54}=\frac{65}{108}<\frac{251}{384}$，矛盾。}
+
+\section{附录 A：有限验证}
+
+论文附录 A 给出验证程序的用法。arXiv 附件共 3 个文件：
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.1em]
+\item \texttt{README.md}（1.235 KB）；
+\item \texttt{verifica\_Kourovka\_16\_3.js}（39.408 KB，Node.js，精确整数/有理数）；
+\item \texttt{regenerate\_inputs.g}（12.127 KB，GAP）。
+\end{itemize}
+
+运行命令：
+
+\begin{lstlisting}
+node verifica_Kourovka_16_3.js
+gap -q -b --quitonbreak regenerate_inputs.g > gap_inputs.txt
+node verifica_Kourovka_16_3.js --audit-gap gap_inputs.txt
+\end{lstlisting}
+
+论文注明：两次运行中任何检查失败都会报错退出；合并运行在 GAP 4.12.1 与 Node.js 24.22.3 上测试过；并给出两个程序的 SHA-256 摘要。程序用 CTblLib 1.3.11 的类数据，GAP 程序则从显式置换群出发重构类数据并独立枚举外自同构子群。
+
+\section{Lean 代码核查}
+
+对 PDF 全文、LaTeX 源码包（6 个文件：\texttt{S3\_conjecture.tex}、附件 3 个、\texttt{00README.json}）与附件逐一检索：\texttt{Lean}、\texttt{lean4}、\texttt{Mathlib}、\texttt{formaliz}、\texttt{proof assistant} 均无命中。
+
+结论：论文没有 Lean 代码；其「计算验证」是 Node.js 与 GAP 的有限算术检查，不构成对全部证明的形式化验证。
+
+\chapter{Kourovka Notebook 第 21 版}
+
+\section{版本与体量}
+
+E. I. Khukhro、V. D. Mazurov 编，\emph{Unsolved Problems in Group Theory. The Kourovka Notebook}，第 21 版，Sobolev 数学研究所，新西伯利亚，2026 年。arXiv:1401.0300v51（v1 为 2014-01-01，v51 为 2026-11-30），PDF 共 321 页。第 21 版包含 150 个新问题以及对以前各版问题的评论。
+
+\section{摘要（全译）}
+
+\tran{这是一部群论未问题汇集，由全世界数百位数学家提出。自 1965 年以来每 2--4 年出版一次。本版为第 21 版，包含 150 个新问题，以及对以前各版问题的若干评论。标有 $\sharp$ 的问题表示有人工智能提出的解答尚未被数学家确认，应视为未解决。欢迎有兴趣者研究此类 AI 解答并予以确认或反驳。评论可发给编者 Evgeny Khukhro 与 Victor Mazurov。}
+
+\section{关于 AI 解答的标记规则（全译）}
+
+\tran{当某个人工智能（AI）系统提出了尚未被数学家确认的解答时，该问题标以 $\sharp$。此类问题应视为未解决。欢迎有兴趣者研究该 AI 解答，或确认它，或找出错误——第一种情况该解答将标以 $\ast$ 成为正式解答，第二种情况则整个删除。}
+
+\section{问题 16.3（全译）}
+
+\tran{\textbf{16.3.} 若有限群 $G$ 的所有共轭类大小互不相同，是否必有 $G\cong S_3$？
+
+当 $G$ 可解时这是对的（J. Zhang，\emph{J. Algebra} \textbf{170} (1994), 608--624）；此外已知 $F(G)$ 非平凡（Z. Arad、M. Muzychuk、A. Oliver，\emph{J. Algebra} \textbf{280} (2004), 537--576）。\hfill Z. Arad}
+
+\section{观察与代码核查}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+\item 全书 321 页，未出现 \texttt{Lean}、\texttt{Mathlib}、\texttt{proof assistant}、\texttt{formaliz} 等字样；书中 AI 解答均以预印本链接标注（zenodo、arXiv、kourovkanotebook 网站），没有 Lean 文件。
+\item 第 21 版（v51，2026-11-30）的 16.3 评论只引到 Zhang（1994）与 Arad--Muzychuk--Oliver（2004），未提 Zhou--Gorshkov（2026-06）或 Damele（2026-12）。这是版本时点问题：v51 早于 Damele 的论文；Zhou--Gorshkov 虽早于 v51，但评论未更新。
+\item 因此，Kourovka Notebook 本身不含 Lean 代码，也不能作为 Damele 证明的同行确认。
+\end{itemize}
+
+\chapter[Zhou--Gorshkov 2026：$\{2,3,5\}$ 情形]{Zhou--Gorshkov：\texorpdfstring{$\{2,3,5\}$}{\{2,3,5\}} 情形}
+
+\section{题录}
+
+Wei Zhou（Sobolev 数学研究所，新西伯利亚）、Ilya Gorshkov（河北师范大学数学科学学院；新西伯利亚国立技术大学），\emph{On $\{2,3,5\}$-groups with conjugacy classes of distinct sizes}，arXiv:2606.22244v1，2026 年 6 月 20 日提交，24 页。MSC 2020：20E45、20D60。关键词：有限群、ah-群、有理群、共轭类。
+
+\section{摘要（全译）}
+
+\tran{若有限群 $G$ 的任意两个不同共轭类大小不同，则称 $G$ 为 ah-群。本文证明：若 $G$ 是 ah-群且 $\pi(G)\subseteq\{2,3,5\}$，其中 $\pi(G)$ 表示 $|G|$ 的素因子集合，则 $G\cong S_3$。}
+
+\section{主定理（全译）}
+
+\tran{若 $G$ 是 ah-群且 $\pi(G)\subseteq\{2,3,5\}$，则 $G\cong S_3$。}
+
+\section{引言（全译）}
+
+\tran{本文中所有群均为有限群。共轭类的大小携带有限群代数结构的重要信息。例如，Burnside 证明单群没有素数幂大小的共轭类；Itô 证明除 1 外只有一种可能共轭类大小的群幂零。}
+
+\tran{若群中不同共轭类大小不同，则称为反齐性群，简称 ah-群。唯一已知的非平凡 ah-群是对称群 $S_3$，其共轭类大小恰为 1、2、3。1973 年，Markel 提出著名的 $S_3$ 猜想：任意非平凡有限 ah-群同构于 $S_3$。}
+
+\tran{许多研究者关注这一猜想，可解群情形已被完全解决。Markel 先对所有超可解群验证了 $S_3$ 猜想；Gilotti 对 $\{2,3\}$-群与 $\{2,5\}$-群验证；Ward 对 $\{2,3\}$-群、或含某素数 $p$ 的自中心化元的可解群验证。可解群情形后由 Zhang 与 Knörr--Lempken--Thielcke 独立证明。}
+
+\tran{然而，一般非可解情形仍开放。Arad--Muzychuk--Oliver 取得部分进展：ah-群的非阿贝尔基座必须同构于特定群；他们还证明，若 $G$ 是 ah-群且 $\pi(G)\not\subseteq\{2,3,5,7\}$，则 Fitting 子群 $F(G)>1$。Luo--Liu 证明每个有限非阿贝尔单群都不是 ah-群。}
+
+\tran{本文将 $S_3$ 猜想的研究推广到一些非可解群，聚焦 $\{2,3,5\}$-群，证明下面的主定理，向完整证明 $S_3$ 猜想迈进一步。}
+
+\section{证明结构（译述）}
+
+证明按以下路线进行：设 $G$ 是非可解 ah-群，$\pi(G)\subseteq\{2,3,5\}$；取 $K$ 为使 $G/K$ 非可解的最大正规子群。则 $G/K$ 含唯一极小正规子群 $R\cong R_1\times\cdots\times R_k$，其中每个 $R_i$ 由引理 7 同构于 $A_5$、$A_6$ 或 $\mathrm{PSp}_4(3)$。随后用约 30 个引理逐一排除小中心化子阶（2、3、4、9 等），并用 GAP 检查若干具体群与表示；最后用类方程估计：
+\begin{align*}
+|G| &< \Bigl[2\times\tfrac{3}{2}\times\bigl(1+\tfrac15\bigr) \\
+&\quad -\bigl(1+\tfrac12+\tfrac13+\tfrac14+\tfrac15+\tfrac16+\tfrac18+\tfrac19\bigr)\Bigr]|G| \\
+&= \tfrac{359}{360}|G| < |G|,
+\end{align*}
+矛盾，从而 $G\cong S_3$。
+
+\section{计算与 GAP 代码}
+
+论文明确写道：「本文计算用 GAP 完成，较复杂部分的 GAP 代码放在参考文献 [18]。」该仓库为 \url{https://github.com/theforever90/S3-conjecture-2-3-5-groups}，内容为 18 个 \texttt{Code *.md} 文件（每个文件是带说明的 GAP 代码）加一个 README。论文引用的 GAP 版本为 4.15.1（2025）。
+
+\section{Lean 代码核查}
+
+论文 PDF、LaTeX 源码包（\texttt{s3-conjecture.tex}、\texttt{userdefs.tex}、\texttt{00README.json}）与 GitHub 仓库均无 Lean：GitHub 仓库只有 GAP 代码；源码包检索 \texttt{Lean/lean4/Mathlib/formaliz} 无命中。
+
+\chapter{Knörr--Lempken--Thielcke 1995：可解情形}
+
+\section{题录}
+
+R. Knörr、W. Lempken、B. Thielcke，\emph{The $S_3$-conjecture for solvable groups}，\emph{Israel Journal of Mathematics} \textbf{91} (1995), no. 1--3, 61--76。DOI：\url{https://doi.org/10.1007/BF02761639}；zbMATH：Zbl 0836.20035。
+
+\section{摘要的可得性}
+
+Springer 页面与 Crossref、Semantic Scholar、OpenAlex 等元数据源均未提供原文摘要（出版商隐匿摘要，且论文在付费墙后）。因此本节只能给出 bibliographic 数据、zbMATH 评论全译，以及后续文献对其结果的转述。
+
+\section{zbMATH 评论（全译，评论人 Marian Deaconescu）}
+
+\tran{本文对如下猜想给出肯定回答：若 $G$ 是非平凡有限可解群，且其各共轭类大小互不相同，则 $G$ 同构于对称群 $S_3$。
+
+证明组织如下。所讨论的群是有理群，R. Gow 的一个结果 [\emph{J. Algebra} \textbf{40} (1976), 280--299] 迫使它们是 $\{2,3,5\}$-群。但根据 A. L. Gilotti 的先前结果 [\emph{Atti Accad. Naz. Lincei, VIII. Ser., Rend., Cl. Sci. Fis. Mat. Nat.} \textbf{58} (1975), 501--507]，该猜想对 $\{2,3\}$-群或 $\{2,5\}$-群成立。
+
+作者的方法是考察一个阶被 15 整除的反例 $G$，并使用一批关于可解有理群的初等结果（其中一些具有独立意义）来排除若干可能的共轭类大小。然后把这些信息与类方程结合，导出矛盾。}
+
+\section{结果与路线}
+
+结论：可解情形成立——非平凡有限可解 ah-群只有 $S_3$。证明路线可概括为：ah-群是有理群 $\to$ Gow 定理给出 $\{2,3,5\}$-群 $\to$ Gilotti 处理 $\{2,3\}$、$\{2,5\}$ $\to$ 只剩 $15\mid|G|$ 的情形，用可解有理群的初等性质排除若干类大小，最后类方程矛盾。J. Zhang 1994 年独立给出可解情形的证明。
+
+\section{Lean 代码核查}
+
+1995 年的纯理论论文，无代码附录；Lean 于 2013 年才发布，不可能包含 Lean 代码。因全文不可得，本节结论基于年代、论文性质与二次引用，而非逐页检索。
+
+\chapter{Lean 代码专项核查}
+
+\section{文件与来历}
+
+唯一的 Lean 相关文件是 Google DeepMind 的 \texttt{formal-conjectures} 仓库中的
+\begin{center}
+\texttt{FormalConjectures/Paper/ConjugacyClassSizes.lean}
+\end{center}
+（Apache-2.0 许可）。它于 2026-06-24 由 PR \#4308（作者 \texttt{ldct}，标题「feat: Add anti-homogenous groups」）合并进入主分支；初始提交为 2026-06-23，提交信息「add ah group」。文件最后一次修改是 2026-09-18 的仓库重构，此后未变。文件大小 6010 字节，共 120 行左右。
+
+\section{文件内容：定义与已证事实}
+
+文件导入 \texttt{FormalConjecturesUtil}，并使用 Mathlib 的 \texttt{ConjClasses}。主要内容分两类。
+
+第一类是定义与真正证明了的辅助事实：
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.1em]
+\item \texttt{conjClassCard}：共轭类 $c$ 的基数 $\mathrm{Nat.card}(c.\mathrm{carrier})$；
+\item \texttt{HasDistinctConjClassSizes G}：映射「共轭类 $\mapsto$ 其基数」是单射；
+\item \texttt{hasDistinctConjClassSizes\_iff}：上述定义的等价形式；
+\item \texttt{hasDistinctConjClassSizes\_of\_subsingleton}：平凡群是 ah-群；
+\item \texttt{trivial\_center\_of\_hasDistinctConjClassSizes}：ah-群的中心平凡；
+\item \texttt{hasDistinctConjClassSizes\_perm\_fin\_three}：$S_3$ 是 ah-群（用 \texttt{decide} 验证）。
+\end{itemize}
+
+这些都带完整证明（\texttt{by} 块），是形式化陈述所需的 API 与测试例。
+
+\section{两个 sorry 陈述}
+
+第二类是两条核心陈述，均以 \texttt{sorry} 结尾，没有证明。原文如下：
+
+\begin{lstlisting}
+@[category research open, AMS 20]
+theorem conjClassSizes_iff_sym_three
+    (G : Type) [Group G] [Fintype G] [Nontrivial G]
+    (h : HasDistinctConjClassSizes (G := G)) :
+    Nonempty (G $\simeq$* Equiv.Perm (Fin 3)) := by
+  sorry
+\end{lstlisting}
+
+\begin{lstlisting}
+@[category research solved, AMS 20]
+theorem conjClassSizes_iff_sym_three_solvable
+    (G : Type) [Group G] [Fintype G]
+    [Group.IsSolvable G] [Nontrivial G]
+    (h : HasDistinctConjClassSizes (G := G)) :
+    Nonempty (G $\simeq$* Equiv.Perm (Fin 3)) := by
+  sorry
+\end{lstlisting}
+
+即：一般猜想标为 \texttt{research open}，可解情形标为 \texttt{research solved}，但\textbf{两者都没有 Lean 证明}。文件注释写「该猜想对所有可解群已证明（Zhang 与 Knörr--Lempken--Thielcke 独立给出），但一般非可解情形仍未解决」——这是 2026 年 6 月的状态，早于 Damele 的 2026-12-03 论文。
+
+需要强调：\texttt{formal-conjectures} 是\emph{陈述库}，\texttt{sorry} 是常态，用来标记「陈述已形式化、证明留待后续」；它不是证明数据库，也不代表这些命题不可信。但就「有没有 Lean 证明」而言，答案是否定的。
+
+\section{文件引用的文献}
+
+该文件的参考列表包括：Zhou--Gorshkov（arXiv:2606.22244）、Markel 1973、Knörr--Lempken--Thielcke 1995、Zhang 1994、Arad--Muzychuk--Oliver 2004。也就是说，本题四份文献中，Zhou--Gorshkov 与 Knörr--Lempken--Thielcke 被此 Lean 文件直接引用；Damele 与 Kourovka Notebook 未被引用（文件写于 2026 年 6 月，Damele 尚不存在；Kourovka 则通过 Markel 的原始论文间接对应）。
+
+\section{当前状态}
+
+截至 2026-12-12：该文件最后修改于 2026-09-18；没有提交或 PR 引用 Damele（GitHub 搜索无结果）；主定理仍标 \texttt{research open}。第三方问题追踪站（Cairn Commons、TheoremDB）正是依据这份 Lean 陈述把该问题列为 open，并注明「需要 Lean 内核检查的证明」。
+
+\section{结论}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+\item 论文本体：四篇都没有 Lean 代码。
+\item 外部 Lean：只有陈述级形式化（带 \texttt{sorry}），没有对 $S_3$ 猜想的 Lean 证明。
+\item 如果目标是「找一份能通过 Lean 内核检查的 $S_3$ 猜想证明」，目前公开材料中没有。
+\item 如果目标是「在 Lean 中陈述这个问题并做后续形式化」，\texttt{ConjugacyClassSizes.lean} 提供了现成的定义与陈述，可作为起点。
+\end{itemize}
+
+\chapter{严谨性说明}
+
+\section{Damele 论文的时效与可靠性}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+\item 论文 2026-12-03 上传，至本报告核查日（2026-12-12）仅 9 天；Semantic Scholar 引用数为 0；未见同行评审或公开复核。
+\item 论文自己披露：初始证明与配套程序的初始实现由 ChatGPT 生成（第 10.1 节）。这是透明的，但也意味着「证明已成立」目前只是作者声明加有限计算检查。
+\item 论文的验证程序只覆盖「有限比较」：倒数和、对数界、例外类数据、外自同构子群列表。它不检查整条证明链的逻辑，更不是形式化证明。
+\item 本报告只做翻译与代码核查，\textbf{没有独立验证 Damele 证明的数学正确性}。若要判断证明是否成立，需逐节复核，尤其是第 6--8 节的有限情形与第 10 节的计算接口。
+\end{itemize}
+
+\section{计算验证与形式验证的区别}
+
+Damele 的 Node.js/GAP 程序、Zhou--Gorshkov 的 GAP 代码，都是「计算辅助验证」：它们检查具体的有限对象与不等式。这类验证可以很严格（精确整数/有理数），但它不覆盖定理的一般性陈述，也不生成可被证明助手内核检查的证明项。Lean 代码（\texttt{formal-conjectures}）则相反：它提供严格的形式化陈述，但没有证明。二者不能互相替代。
+
+\section{本报告的局限}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+\item Springer 1995 年论文全文不可得，只基于 zbMATH 评论与二次引用；评论是准确的二手资料，但不等于原文摘要。
+\item 翻译覆盖摘要、主定理、关键章节；未做四篇论文的全文逐句翻译。
+\item 对 Kourovka Notebook 的「无 Lean」结论来自全文文本检索；PDF 文字抽取可能遗漏个别字形，但 \texttt{Lean} 这类 ASCII 词不会因字形问题漏检。
+\item 所有网络信息以 2026-12-12 为准；arXiv 版本与 GitHub 状态此后可能变化。
+\end{itemize}
+
+\section{术语与翻译说明}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.1em]
+\item anti-homogeneous group / ah-group：反齐性群 / ah-群；
+\item conjugacy class：共轭类；centralizer：中心化子；
+\item rational group：有理群（所有不可约特征值均为有理数）；
+\item socle：基座；soluble radical：可解根；
+\item Hall subgroup：Hall 子群；chief factor：主因子；
+\item almost simple：几乎单；class equation：类方程；
+\item exact arithmetic：精确算术；reciprocal sum：倒数和。
+\end{itemize}
+
+\appendix
+\chapter{文献信息与链接}
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+文献 & 出处\\
+\midrule
+Damele 2026 & arXiv:2612.05453v1，26 页，2026-12-03\\
+Zhou--Gorshkov 2026 & arXiv:2606.22244v1，24 页，2026-06-20\\
+Kourovka Notebook & arXiv:1401.0300v51，321 页，2026-11-30\\
+Knörr--Lempken--Thielcke 1995 & \emph{Israel J. Math.} 91 (1995), 61--76\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+链接：
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.1em]
+\item \url{https://arxiv.org/abs/2612.05453}
+\item \url{https://arxiv.org/abs/1401.0300}
+\item \url{https://arxiv.org/abs/2606.22244}
+\item \url{https://doi.org/10.1007/BF02761639}
+\item \url{https://arxiv.org/src/2612.05453v1/anc}
+\item \url{https://github.com/theforever90/S3-conjecture-2-3-5-groups}
+\item \url{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/ConjugacyClassSizes.lean}
+\item \url{https://zbmath.org/?q=an%3A0836.20035}
+\end{itemize}
+
+\chapter{核查命令与证据}
+
+\section{全文检索}
+
+\begin{lstlisting}
+pdftotext -layout paper.pdf paper.txt
+grep -inE '\blean\b|lean4|mathlib|formaliz|proof assistant' paper.txt
+\end{lstlisting}
+
+三篇 arXiv 论文全文（Damele 26 页、Zhou--Gorshkov 24 页、Kourovka 321 页）均无命中。
+
+\section{arXiv 源码包与附件}
+
+Damele 的 e-print 共 5 个文件（另有目录项）：
+\begin{itemize}[leftmargin=1.4em,itemsep=0.05em]
+\item \texttt{S3\_conjecture.tex}
+\item \texttt{00README.json}
+\item \texttt{anc/README.md}
+\item \texttt{anc/verifica\_Kourovka\_16\_3.js}
+\item \texttt{anc/regenerate\_inputs.g}
+\end{itemize}
+检索无 Lean。Zhou--Gorshkov 的 e-print 共 3 个文件：\texttt{s3-conjecture.tex}、\texttt{userdefs.tex}、\texttt{00README.json}，检索无 Lean。
+
+\section{GitHub 仓库}
+
+Zhou--Gorshkov 仓库共 19 个文件：README 加 18 个 \texttt{Code *.md}，内容为 GAP 代码与计算结果，无 Lean。
+
+\section{formal-conjectures}
+
+文件 \texttt{FormalConjectures/Paper/ConjugacyClassSizes.lean}：6010 字节；由 PR \#4308 于 2026-06-24 合并；文件历史 4 次提交，最后一次 2026-09-18；主定理与可解情形均以 \texttt{sorry} 结尾；主定理 category 为 \texttt{research open}。
+
+\section{Springer 元数据}
+
+Crossref：\emph{Israel Journal of Mathematics} \textbf{91} (1995), 61--76，DOI 10.1007/BF02761639。zbMATH 记录 Zbl 0836.20035，评论人 Marian Deaconescu。无开放获取 PDF，摘要被出版商隐匿。
+
+\vspace{2em}
+\begin{center}
+\small —— 报告完 ——
+\end{center}
+
+\end{document}

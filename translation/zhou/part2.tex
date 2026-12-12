@@ -1,0 +1,996 @@
+\section{定理的证明}
+
+
+
+    本节自始至终假设 $G$ 是不可解的 $ah$-群，且 $\pi(G) \subseteq \{2,3,5\}$，
+    并令 $K$ 为 $G$ 的使得 $G/K$ 不可解的最大正规子群。商群 $G/K$ 含有唯一的极小正规子群
+    $R \cong R_1 \times \cdots \times R_k$，
+    其中由引理 \ref{RF}，每个 $R_i$ 都同构于
+    $A_5$、$A_6$ 或 $\PSp_4(3)$ 之一。
+    记 $\olG=G/K$。
+    已知 $G$ 有理。
+    由引理 \ref{Factor}，$\olG$ 也是有理群。
+
+
+\begin{lem}
+    对任意元素 $g\in G$，$|\C_G(g)|\neq 2$。
+\end{lem}
+
+\begin{proof}
+     假设存在 $g \in G$ 使得 $|\C_G(g)| = 2$。
+     由引理 \ref{Sylp}，$|G|_2 =2 $。
+     由于 $G$ 不可解，它有一个非阿贝尔单合成因子。
+     每个非阿贝尔单群的阶都能被 $4$ 整除，
+     因此 $|G|_2\geq 4$，矛盾。
+     故 $|\C_G(g)|\neq 2$。
+\end{proof}
+
+
+
+\begin{lem}
+    对任意元素 $g\in G$，$|\C_G(g)|\neq 3$。
+\end{lem}
+
+\begin{proof}
+    假设存在 $g \in G$ 使得 $|\C_G(g)| = 3$。
+    由引理 \ref{Sylp}，$|G|_3 = 3$。
+    因此，$G$ 只有一个合成因子，它同构于 $A_5$。
+    由于 $\olG$ 有理，$\olG \cong S_5$。
+    于是 $|\C_{\olG}(\olg)|=6$，这与引理 \ref{Centre} 矛盾。
+    故 $|\C_G(g)|\neq 3$。
+\end{proof}
+
+\begin{lem}
+    对任意元素 $g \in G$，$|\C_G(g)| \neq 4$。
+\end{lem}
+
+\begin{proof}
+    
+    
+    
+    假设存在 $g \in G$ 使得 $|\C_G(g)| = 4$。
+    由引理 \ref{Centre}，$g\notin K$。
+    于是 $|\olg|=2$ 或 $4$。
+    
+    先考虑 $|\olg|=2$ 的情形。
+    若对某个 $i$ 有 $R_i^{\olg}\neq R_i$，则由引理 \ref{Centre2}，
+    $\C_{\olG}(\olg)$ 包含一个同构于 $R_i$ 的子群，
+    这与 $|\C_{\olG}(\olg)|\leq 4$ 矛盾。
+    故对 $i=1,\ldots,k$ 有 $R_i^{\olg}=R_i$。
+    由 \cite[Code 1]{Git}，这迫使 $R\cong A_5$。
+    由于 $\olG$ 有理，$\olG\cong S_5$。
+    然而在 $S_5$ 中，任意对合的中心化子阶至少为 $6$，
+    这与 $|\C_{\olG}(\olg)|\leq 4$ 矛盾。
+    因此 $|\olg|=4$。
+
+    现在设 $|\olg|=4$。
+    若对某个 $i$ 有 $R_i^{\olg^2}\neq R_i$，则同样由引理 \ref{Centre2}
+    可知 $\C_{\olG}(\olg)$ 包含一个同构于 $R_i$ 的子群，
+    矛盾。
+    于是对 $i=1,\ldots,k$ 有 $R_i^{\olg^2}=R_i$。
+    若 $R_i^{\olg}\neq R_i$ 而 $R_i^{\olg^2}=R_i$，则 $\olg\notin R$，
+    这意味着 $|\C_R(\olg)|\leq 2$。
+    由 \cite[Code 1]{Git}，这是不可能的。
+    故对 $i=1,\ldots,k$ 有 $R_i^{\olg}=R_i$。
+    由 \cite[Code 1]{Git} 可知，$R$ 同构于
+    $A_5$ 或 $A_6$。
+    若 $R\cong A_6$，则 $\olG\cong S_6$ 或 $\Aut(A_6)$，
+    二者都不含中心化子阶为 $4$ 的元素。
+    因此 $R\cong A_5$ 且 $\olG\cong S_5$。
+
+    由引理 \ref{trivial}，$|K|$ 必为 $\{3,5\}$-群。
+    从而 $K$ 可解。
+    取 $T\te K$ 使得 $K/T$ 是 $G$ 的一个主因子。
+    若 $K>1$，则 $K/T$ 可看作 $\olG$ 的不可约 $3$- 或 $5$-模。
+    由引理 \ref{KS5}，$G/T$ 必同构于下列群之一：
+    $C_2\times S_5$、$[1920, 240993]$ 或 $[1920, 240996]$。
+    在所有情形下都有 $\C_{G/T}(gT)\neq 4$。
+    故 $K=1$，从而 $G$ 同构于 $S_5$，而它不是 $ah$-群。
+    此矛盾完成了本证明。
+\end{proof}
+
+\begin{lem}
+    对任意元素 $g \in G$，$|\C_G(g)| \neq 9$。
+\end{lem} 
+
+\begin{proof}
+    假设不然，即存在 $g\in G$ 使得 $|\C_G(g)|=9$。
+    于是 $|g|=3$ 或 $9$。
+    由引理 \ref{Centre}，$g\notin K$。
+
+\medskip
+{\sl (1) $|g|\neq 3$。故 $|g|=9$。}
+
+    假设 $|g|=3$。
+    若 $R_i^{\olg}\neq R_i$，则由引理 \ref{Centre2}，
+    $\C_{\olG}(\olg)$ 包含一个同构于 $R_i$ 的子群，
+    这与 $|\C_{\olG}(\olg)|\leq |\C_G(g)|=9$ 矛盾。
+    故 $R_i^{\olg}=R_i$。
+    由于 $\PSp_4(3)$ 中任意阶为 $3$ 的元素的中心化子大小至少为 $54>9$，
+    故对 $1\leq i \leq k$，$R_i$ 不同构于 $\PSp_4(3)$。
+    若 $R_i\cong A_6$，则 $|\C_{R_i}(g)|=9$。
+    这迫使 $k=1$，从而 $\olG$ 必为 $S_6$ 或 $\Aut(A_6)$。
+    然而在 $S_6$ 与 $\Aut(A_6)$ 中，
+    阶为 $3$ 的元素的中心化子阶至少为 $18$。
+    此矛盾表明 $R_1\cong A_5$ 且 $1\leq k\leq 2$。
+    若 $R\cong A_5\times A_5$，则 $R<\olG \lesssim \Aut(R)$。
+    由 \cite[Code 3]{Git}，$\Aut(A_5 \times A_5)$ 中任何包含 $R$ 的有理子群都没有中心化子大小为 $9$ 的阶 $3$ 元素。
+    故 $\olG \cong S_5$。
+
+    令 $T$ 为 $G$ 的使得 $K/T$ 被两个素数整除的最大正规子群，并记 $\whG=G/T$。
+    选取 $H\leq K$ 使得 $\whH$ 是 $\whG$ 的极小正规子群，
+    并记 $\wtG=G/H$。
+    假设 $\whK$ 不可解。
+    则 $\whH$ 是非阿贝尔单群的直积。
+    同理可得 $\whH \cong A_5$ 且 $\whg$ 作为内自同构作用在 $A_5$ 上。
+    故 $|\C_{\whG}(\whg)|\geq |\C_{\whH}(\whg)||\whg|=18>9$，矛盾。
+    故 $\whK$ 可解。
+    于是 $\wtK$ 是 $p$-群且 $\whH$ 是 $t$-群。
+    由引理 \ref{KS5} 与引理 \ref{2or16}，
+    有 $p=2$ 且 $\wtG\cong \wtK \rtimes \wtM$，其中 $\wtM \cong S_5$ 且 $\wtg \in \wtM$。
+
+    若 $g$ 在 $\wtK$ 上的作用有非平凡不动点，
+    则 $\wtg$ 在 $\wtG$ 中的中心化子大小必超过 $6\times 2>9$，
+    矛盾。
+    故 $\wtK\rtimes \gen{\wtg}$ 是 Frobenius 群。
+    显然 $\wtK$ 非平凡地作用在 $\whH$ 上。
+    由引理 \ref{Frob}，$\C_{\whH}(\whg)\neq 1$。
+    若 $t=5$，则 $|\C_{\whG}(\whg)|\geq 3\times 5\geq 9$，矛盾。
+    故 $t=3$。
+    由于 $|g|=3$，有 $\whH\cap \gen{\whg}=1$。
+    由于 $(|\whH|,|\whG: \whH\gen{\whg}|)=1$，
+    由引理 \ref{complement} 得 $\whM\cong \whH\rtimes S_5$，
+    这意味着 $|\C_{\whG}(\whg)|\geq 6\times 3>9$，矛盾。
+    故 $K$ 是 $2$-群。
+    于是 $|G|_3=3$，这与 $|\C_G(g)|=9$ 矛盾。
+    故 $g$ 的阶不为 $3$，必为 $9$。
+
+\medskip
+{\sl (2) $|\olg|=3$ 且 $\olG\cong S_5$。 }
+    
+    假设 $|\olg|=9$。
+    假设对某个 $i$ 有 $R_i^{\olg}\neq R_i$。
+    若 $R_i^{\olg^3}\neq R_i$，则由引理 \ref{Centre2}，
+    $\C_{\olG}(\olg)$ 包含一个同构于 $R_i$ 的子群，矛盾。
+    故 $R_i^{\olg^3}=R_i$，这意味着 $\olg^3$ 作为内自同构作用在 $R_i$ 上。
+    由引理 \ref{Centre2}，$\C_{R}(\olg)$ 包含一个同构于 $\C_{R_i}(\olg^3)$ 的子群。
+    若 $R_i\cong \PSp_4(3)$，则 $|\C_{R_i}(\olg^3)|>9$，矛盾。
+    若 $R_i\cong A_6$，则 $|\C_{R_i}(\olg)|= 9$。
+    由于 $R$ 不含阶为 $9$ 的元素，
+    故 $\olg\notin R$，从而 $|\C_{\olG}(\olg)|\geq 3\times 9 >9$，矛盾。
+    故 $R_i\cong A_5$。
+    这迫使 $R\cong A_5\times A_5\times A_5$
+    且 $\olG$ 同构于 $\Aut(R)$ 的一个子群。
+    由 \cite[Code 5]{Git}，
+    可以验证这样的 $\olG$ 不可能既是有理群又含有中心化子大小为 $9$ 的元素。
+    故对 $i=1,\ldots,k$ 有 $R_i^{\olg}=R_i$。
+    若 $R_i\cong \PSp_4(3)$，则 $k=1$ 且 $\olG\cong \Aut(\PSp_4(3))$。
+    由引理 \ref{AutPSp43extension}，$G$ 不是 $ah$-群。
+    故 $R_i$ 同构于 $A_5$ 或 $A_6$。
+    因此，$\olg^3$ 必中心化 $R_i$，从而中心化 $R$，
+    这意味着 $\gen{\olg^3}$ 也是 $\olG$ 的正规子群，
+    矛盾。
+    故 $|\olg|=3$。
+    由前面同样的论证，有 $\olG\cong S_5$。
+
+\medskip
+{\sl (3) 最终矛盾。}
+
+    我们沿用 (1) 中的记号。
+    若 $|\whg|=3$，则得到与前面相同的矛盾。
+    故 $|\whg|=9$。
+    若 $\whH$ 不可解，令 $\whH = N_1\times \cdots \times N_n$，
+    其中 $N_1\cong \cdots \cong N_n$ 为非阿贝尔单群。
+    若 $H<K$，则由引理 \ref{KS5}，$\wtK$ 必为 $2$-群。
+    故 $\whg^3\in \whH$。
+    由前面的论证，$\whH$ 同构于
+    $A_5\times A_5\times A_5$ 或 $A_5$。
+    由于 $\whG/\C_{\whG}(\whH)\lesssim \Aut(\whH)$，
+    $\C_{\whG}(\whH)$ 或 $\C_{\whG}(\whH)$ 的商群必含一个同构于 $A_5$ 的子群。
+    然而这意味着 $\whG$ 不含阶为 $9$ 的元素，矛盾。
+    故 $\whK$ 可解。
+    此外，$\wtK$ 是 $2$-群且 $\whH$ 是 $3$-群。
+
+    令 $h\in G$ 使得 $\whh$ 的阶为 $5$。
+    由于 $\wtg$ 在 $\wtK$ 上没有非平凡不动点，
+    $S_5$ 的 $2$-模特征标表表明 $\wth$ 作用在 $\wtK$ 上也没有
+    非平凡不动点。
+    故 $\wtK \gen{\wth}$ 是 Frobenius 群。
+    由引理 \ref{Frob}，$\whK\gen{\whh}$ 中存在阶为 $15$ 的元素。
+    由于 $\whG$ 有理，$\C_{\whG}(\whh)$ 中存在阶为 $2$ 的元素。
+    然而，$|\C_{\olG}(\olh)|=5$ 且 $\wth$ 作用在 $\wtK$ 上没有非平凡不动点，这意味着 $|\C_{\wtG}(\wth)|=5$。
+    此矛盾完成了证明。
+\end{proof}
+
+\begin{lem}
+    对任意元素 $g \in G$，$|\C_G(g)| \neq 6$。
+\end{lem}
+
+\begin{proof}
+    假设本引理不成立，并取 $g\in G$ 使得 $|\C_G(g)|=6$。
+    有 $|g|\in \{2,3,6\}$。
+
+\medskip
+{\sl (1) $|g|$=6.}
+    
+    假设 $|g|=2$。
+    由于 $G$ 不可解，$|G|_2\geq 4$。
+    于是 $|\C_G(g)|_2\geq 4$，这与 $|\C_G(g)|=6$ 矛盾。
+    故 $|g|\neq 2$。
+    
+    假设 $|g|=3$。
+    设 $h$ 是 $\C_G(g)$ 中一个阶为 $6$ 的元素。
+    显然 $\C_G(g)$ 是阿贝尔群，且 $h, g$ 位于 $G$ 的不同共轭类中。
+    有 $|\C_G(g)|\leq |\C_G(h)|\leq |\C_G(h^2)|=|\C_G(g)|$。
+    于是 $G$ 含有两个大小相同的共轭类，
+    矛盾。
+    故 $|g|=6$，(1) 成立。
+
+    现在令 $g=uv$，其中 $|u|=2$，$|v|=3$。
+
+\medskip
+{\sl (2) $|\overline{g}|\notin \{1, 2\}$.}
+    
+    令 $g=uv$，其中 $|u|=2$，$|v|=3$。
+    有 $|\C_{\overline{G}}(\overline{g})|\leq |\C_G(g)|=6$ 且 $|\overline{g}|\in \{1, 2, 3, 6\}$。
+
+    若 $|\overline{g}|=1$，则 $|\C_G(g)|=|\overline{G}| > 6$，矛盾。
+    故 $|\overline{g}|\neq 1$。
+
+    若 $|\overline{g}|=2$，则 $|\overline{G}|_2 \geq 4$。
+    于是 $|\C_{\overline{G}}(\overline{g})|=4$。
+    由于 $\overline{G}$ 有理，$\overline{G}$ 是 $\{2, 5\}$-qr 群。
+    由引理 \ref{25qr}，$|\overline{G}|_2\leq 8$。
+    由于 $\overline{G}$ 有理且不可解，$\overline{G}$ 必同构于 $S_5$。
+    然而 $S_5$ 中阶为 $2$ 的元素的中心化子阶为 $8$ 或 $12$，这与 $|\C_{\overline{G}}(\overline{g})|=4$ 矛盾。
+    故 $|\overline{g}|\neq 2$。
+
+\medskip
+{\sl (3) $|\overline{g}|\neq 3$。故 $|\overline{g}|=6$。}
+
+    若 $|\overline{g}|=3$，则 $|\overline{G}|_3 = 3$。
+    由于 $\overline{G}$ 有理且不可解，
+    $\overline{G}$ 必同构于 $S_5$。
+    因此 $|\C_{\overline{G}}(\overline{g})| = 6 = |\C_G(g)|$。
+
+{\sl (3.1) 设 $T$ 是 $G$ 的子群，使得 $K/T$ 是 $G$ 的主因子。
+    商 $K/T$ 是阿贝尔 $2$-群。}
+    
+    由于 $S_5$ 不是 $ah$-群，$K>1$。
+    有 $K/T \cong Q_1\times Q_2 \times \cdots \times Q_r$，
+    其中 $Q_1\cong \cdots \cong Q_r$ 为单群。
+    由于 $6 = |\C_{\overline{G}}(\overline{g})|\leq |\C_{G/T}(gT)| \leq |\C_G(g)|=6$，
+    有 $|\C_{G/T}(gT)| = 6$。
+    若 $K/T$ 非阿贝尔，则 $Q_1\in \{A_5, A_6, \PSp_4(3)\}$。
+    若存在某个 $i$ 使得 $Q_i^{vT}\neq Q_i$，
+    则 $\C_{G/T}(vT)$ 包含一个同构于 $Q_i$ 的子群。
+    故 $|\C_{G/T}(vT)|_2 \geq 4$。
+    由于 $\C_{G/T}(gT)=\C_{G/T}(uT)\cap \C_{G/T}(vT) = \C_{\C_{G/T}(vT)}(uT)$，
+    有 $|\C_{G/T}(gT)|_2\geq 4$，矛盾。
+    故对 $i=1,\ldots,r$ 有 $Q_i^{vT} = Q_i$。
+    由于 $A_5, \PSp_4(3)$ 的外自同构群为 $C_2$，
+    而 $A_6$ 的外自同构群为 $C_2\times C_2$，
+    故 $vT$ 在 $Q_i$ 上的作用等价于 $Q_i$ 上的一个内自同构。
+    于是 $|\C_{Q_i}(vT)|\geq 3$。
+    若 $|uT|=1$，则 $|\C_{G/T}(gT)|=|\C_{G/T}(vT)|\geq 9$，
+    这与 $|\C_{G/T}(gT)|=6$ 矛盾。
+    故 $|uT|=2$ 且 $|gT|=6$。
+    令 $uT = u_1 u_2 \ldots u_r$，其中 $u_i\in Q_i$。
+    若 $Q_i \cong A_5$ 或 $A_6$，则 $u_i \notin \C_{Q_i}(vT)$。
+    于是 $uT\notin \C_{K/T}(vT)$，矛盾。
+    故 $Q_i \cong \PSp_4(3)$。
+    因此 $|\C_{Q_i}(u_i)|_3\geq 3$，从而 $|\C_{K/T}(uT)|_3\geq 3$。
+    由于 $vT\notin K/T$ 且 $vT\in \C_{G/T}(uT)$，
+    有 $|\C_{G/T}(uT)|_3 \geq 9$。
+    于是 $|\C_{G/T}(gT)|_3 \geq 9$，矛盾。
+    故 $K/T$ 是阿贝尔的。
+
+    由引理 \ref{KS5}，$K/T$ 是 $2$-群。故 (3.1) 成立。
+
+\medskip
+{\sl (3.2) $K$ 是 $2$-群。}
+
+    假设 $K$ 不是 $2$-群。
+    于是存在子群 $L,J\leq K$，使得 $K/L$ 是 $2$-群，
+    而 $L/J$ 是 $G$ 的一个不是 $2$-群的主因子。
+    令 $\wtG=G/L$。
+    
+    若 $u\notin L$，则 $|\wtu| \neq 1$。
+    有
+    $6 = |\C_{\olG}(\overline{v})|=|\C_{\wtG}(\wtv)\wtK / \wtK|
+    = |\C_{\wtG}(\wtv)|/|\C_{\wtK}(\wtv)|$。
+    由于 $\wtu \in \C_{\wtK}(\wtv)$，
+    有 $|\C_{\wtK}(\wtv)|\geq 2$，从而 $|\C_{\wtG}(\wtv)|_2\geq 4$。
+    于是 $|\C_{\wtG}(\wtg)|_2 \geq 4$，
+    这与 $|\C_{\wtG}(\wtg)|\leq 6$ 矛盾。
+    故 $u\in L$。
+    
+    由与步骤 (3.1) 相同的论证，可推出 $L/J$ 是阿贝尔的。
+    设 $L/J$ 是 $q$-群，其中 $q\in \{3,5\}$。
+    记 $\whG=G/J$。
+    显然 $u\in J$。
+    故 $\whg=\whv$。
+    由于 $\C_{\wtK}(\wtg)=1$ 且 $\C_{\whL}(\whg)=1$，
+    有 $\C_{\whK}(\whg)=1$。
+    于是 $\gen{\whK, \wtg}$ 是 Frobenius 群，从而 $\whK$ 幂零。
+    设 $P\in \Syl _2(\whK)$。
+    故 $P$ 在 $\whG$ 中正规。
+    $\whG/P$ 也是有理群，这与引理 \ref{KS5} 矛盾。
+    故 $K$ 是 $2$-群。
+
+\medskip
+{\sl (3.3) (3) 的最终矛盾。}
+    
+    由引理 \ref{2or16}，$G$ 不是 $ah$-群。
+    此矛盾表明 (3) 成立。
+
+\medskip
+{\sl (4) $\overline{G}$ 同构于下列群之一：
+$S_5$、$S_6$ 与 $\Aut(A_6)$。}
+
+    由于 $|\olg|=6$，$|\overline{u}|, |\overline{v}|\neq 1$。
+    回忆 $R=R_1\times \cdots \times R_k$ 是 $\olG$ 的唯一极小正规子群。
+    若存在某个 $R_i\in \{R_1,\ldots,R_k\}$ 使得 $R_i^{\overline{v}}\neq R_i$，
+    则由引理 \ref{Centre2}，
+    $\C_{\olG}(\olv)$ 包含一个同构于 $R_i$ 的子群。
+    于是 $|\C_{\olG}(\olv)|_2\geq 4$，从而 $|\C_{\olG}(\olg)|>6$，
+    矛盾。
+    故对 $i=1,\ldots,k$ 有 $R_i^{\olv}=R_i$。
+    由于 $R_i$ 同构于 $A_5$、$A_6$ 或 $\PSp_4(3)$ 之一，
+    可把 $\olv$ 在 $R_i$ 上的作用看作一个内自同构。
+    由于 $\C_{\olG}(R)=1$，
+    有 $\olv \in R$。
+    显然 $\olu\notin R$。
+    由于 $\olG$ 是 $qr$-群，
+    有 $\N_{\olG}(\gen{\olv})/\C_{\olG}(\gen{\olv})\cong C_2$。
+    由于 $|\N_R(\gen{\olv})|_2 
+        = |\N_{R_1}(\gen{\olv})|_2 \ldots |\N_{R_k}(\gen{\olv})|_2\geq 2^k$，
+    有 $|\C_{\olG}(\gen{\olv})|_2\geq 2^k$。
+    若 $k>1$，则 $|\C_{\olG}(\olv)|_2 \geq 4$，
+    这意味着 $|\C_{\olG}(g)|_2\geq 4$，矛盾。
+    故 $k=1$。
+    容易验证 $\Aut(\PSp_4(3))$ 不含中心化子阶为 $6$ 的元素。
+    因此，$R$ 同构于 $A_5$ 或 $A_6$，从而 (4) 成立。
+
+    
+    
+\medskip
+{\sl (5) $5\notin \pi(K)$。因此 $K$ 是 $\{2,3\}$-群且可解。}
+
+    假设 $5\in \pi(K)$。
+    令 $T$ 为 $G$ 的使得 $5$ 整除 $|K/T|$ 的最大正规子群。
+    选取 $H/T$ 为 $G/T$ 中的极小正规子群。
+    于是 $5$ 整除 $H/T$，且 $K/H$ 是 $\{2,3\}$-群。
+    记 $\whG=G/T$。
+    
+    若 $\whH$ 不可解，
+    如同 (4) 中那样，可证明 $\whH$ 是非阿贝尔单群，
+    且 $\whv$ 作为内自同构作用在 $\whH$ 上。
+    显然 $\whH$ 与 $\C_{\whK}(\whH)$ 都是 $\whK$ 的特征子群。
+    由 $T$ 的定义，$\C_{\whK}(\whH)=1$。
+    故 $K/H\cong \Out(\whH)$，这意味着 $|K/H|\in \{1,2,4\}$。
+    由于 $\whG/(\whH \C_{\whG}(\whH))$ 是 $2$-群，
+    有 $\whv\in \whH \C_{\whG}(\whH)$。
+    令 $\whv = v_1 v_2$，其中 $1\neq v_1 \in \whH$ 且 $1\neq v_2\in \C_{\whG}(\whH)$。
+    容易看出 $v_1, v_2\in \C_{\whG}(\whu)$。
+    故 $|\C_{\whG}(\whg)|_3\geq 9$，
+    这与 $|\C_{\whG}(\whg)|\leq |\C_G(g)|=6$ 矛盾。
+    因此，$\whH$ 可解。事实上，它是 $5$-群。
+
+    假设 $H=K$。
+    由 $S_5$、$S_6$ 与 $\Aut(A_6)$ 的 $5$-模特征标表，
+    $\olv$ 在 $\whH$ 上的作用有非平凡不动点。
+    因此，$\whG$ 中存在阶为 $15$ 的元素。
+    由于 $\whG$ 有理，$\C_{\whG}(\whv)$ 中存在阶为 $4$ 的元素，
+    这与 $|\C_{\whG}(\whg)|=6$ 矛盾。
+    故 $K/H$ 非平凡。
+    
+    令 $H=H_0\leq H_1\leq \ldots \leq H_r=K$，
+    其中 $H_i/H_{i-1}$ 是 $G/H$ 的主因子，$1\leq i\leq r$。
+    每个商 $H_i/H_{i-1}$ 都是 $2$-群或 $3$-群。
+    假设 $2\in \pi(K/T)$。
+    设 $t$ 为使 $H_t/H_{t-1}$ 为 $2$-群的最小整数。
+    于是 $H_{t-1}/H$ 是 $3$-群。
+    由于 $v\notin K$，$v'=vH_t/H_{t-1}$ 的阶为 $3$。
+    取 $Y\leq G$ 使得 $Y/H_{t-1}=\gen{H_t/H_{t-1},v'}$。
+    由于 $v'$ 在 $H_t/H_{t-1}$ 上的作用无非平凡不动点，
+    $Y/H_{t-1}$ 是 Frobenius 群。
+    取 $P\in \Syl_3(Y/H)$ 使得 $vH/H\in P$。
+    显然 $P=H_{t-1}/H \rtimes \gen{vH/H}$。
+    由引理 \ref{complement}，
+    $ H_{t-1}/H$ 在 $Y/H$ 中有同构于 $Y/H_{t-1}$ 的补群。
+    记此群为 $W/H$，并令 $v^*\in W$ 为 $v'$ 在 $W/H$ 中的原像。
+    由 $T$ 与 $H$ 的定义，有 $\C_{\whK}(\whH)=\whH$。
+    由引理 \ref{Frob} 可知，$\whW$ 中存在阶为 $15$ 的元素。
+    令 $v^\dagger$ 为 $v^*$ 在 $\whW$ 中的原像。
+    由于 $\whG$ 有理，$\C_{\whG}(v^\dagger)$ 中存在阶为 $4$ 的元素。
+    于是 $\C_{G/H_{t-1}}(v')$ 中存在阶为 $4$ 的元素，
+    这与 $|\C_{G/H_{t-1}}(gH_{t-1})|=6$ 矛盾。
+    故 $2\notin \pi(K/T)$，从而 $K/H$ 是 $3$-群。
+    由于 $\olu$ 在 $K/H_{r-1}$ 上的作用无非平凡不动点，
+    由 $S_5$、$S_6$ 与 $\Aut(A_6)$ 的 $3$-模特征标表，
+    可得 $K/H_{r-1}$ 是一维不可约 $G/K$-模。
+    由引理 \ref{KS5} 与引理 \ref{real3auta6}，$G/H_{r-1}$ 不是有理群，矛盾。
+    故 $5\notin \pi(K)$。
+
+    
+    
+\medskip
+{\sl (6) $3\notin \pi(K)$。故 $K$ 是 $2$-群。}  
+
+    假设 $3\in \pi(K)$。
+    令 $T$ 为 $G$ 的使得 $|K/T|$ 被 $3$ 整除的最大正规子群。
+    选取 $H\leq G$ 使得 $H/T$ 是 $G$ 的主因子。
+    于是 $H/T$ 是 $3$-群，$K/H$ 是 $2$-群。
+
+    假设 $K=H$。此时，$K/T$ 是 $\overline G$ 的不可约 $3$-模。
+    若 $\overline G\cong S_5$，则引理 \ref{KS5} 表明 $G/T$ 不是有理群，矛盾。
+    故 $\overline G\cong S_6$ 或 $\Aut(A_6)$。
+    由这些群的 Brauer 特征标表，若 $\dim(K/T)>1$，则 $uT$ 在 $K/T$ 上有非平凡不动点。
+    于是 $|\C_{G/T}(gT)|$ 的 $3$-部分至少为 $9$，矛盾。
+    故 $\dim(K/T)=1$。
+    然而引理 \ref{real3auta6} 表明 $G/T$ 不是有理群，同样矛盾。
+    因此 $K\neq H$，从而 $K/H$ 非平凡。
+
+    
+    记 $\whG=G/T$，$\wtG=G/H$。
+    由于 $S_6$ 或 $\Aut(A_6)$ 中每个阶为 $6$ 的元素都落在某个同构于 $S_5$ 的子群中，
+    故可选取子群 $M \leq G$ 使得 $\olM \cong S_5$ 且包含 $\olg$。
+    显然在 $\wtM$ 中，$|\C_{\wtM}(\wtg)|=6$。
+    由引理 \ref{2or16}，$\wtM\cong \wtK \rtimes \wtW$，其中 $\wtW\cong S_5$。
+    可取子群 $W$ 使得 $\wtg$ 落在 $\wtW$ 中。
+    由于 $\whu$ 在 $\whH$ 上的作用无非平凡不动点，
+    $\whH$ 是 $\wtW$ 上若干 $1$-维模的直积。
+    因此，$\whv$ 必平凡地作用在 $\whH$ 上。
+    取 $L\leq G$ 使得 $\whL=\C_{\whG}(\whH)$。
+    特别地，$\wtv\in \wtL$。
+    由 $T$ 的定义，$\C_{\whK}(\whH)=\whH$。
+    于是 $\wtL\cap \wtK=1$。
+    由于 $\wtL$ 与 $\wtK$ 都在 $\wtG$ 中正规，
+    故 $\wtL$ 与 $\wtK$ 互相中心化。
+    于是 $\wtK\leq \C_{\wtG}(\wtv)$，矛盾。
+    故 (6) 成立。
+
+
+
+\medskip
+{\sl (7) 群 $G$ 不含满足 $|\C_G(h)|=5$ 的元素 $h$。 } 
+
+    假设不然。
+    由于 $|G|_5=5$ 且 $G$ 是 $ah$-群，
+    $G$ 中所有 $5$-元素都共轭。
+    因此当 $t\geq 2$ 时，$5t\notin \Omega = \{|\C_G(x)| \mid x\in G\}$。
+    注意 $|G|_3\leq 9$。
+    $G$ 的所有共轭类大小之和为
+    $$|G| < [2(1+\frac{1}{3} + \frac{1}{9})+\frac{1}{5} - 1 - \frac{1}{2} - \frac{1}{3} - \frac{1}{4} - \frac{1}{9}]|G| = \frac{161}{180} |G| < |G|, $$ 
+    矛盾。
+    故 (7) 成立。
+    
+\medskip
+{\sl (8) 最终矛盾。}
+
+    由于 $S_5$、$S_6$ 与 $\Aut(A_6)$ 中阶为 $5$ 的元素的中心化子不含阶为 $3$ 的元素，
+    故对任意 $x\in G$，若 $5$ 整除 $|\C_G(x)|$，
+    则 $|\C_G(x)|$ 必形如 $5\times 2^k$，其中 $k>1$。
+    估计共轭类大小之和，有 
+    $$ |G| < [2(1+\dfrac{1}{3}+\dfrac{1}{9}) + (\dfrac{1}{10} + \dfrac{1}{20} + \cdots )
+    - (1 + \dfrac{1}{2} +\dfrac{1}{3}+\dfrac{1}{4} +\dfrac{1}{9})]|G|<\dfrac{161}{180}|G|<|G|. $$
+    此矛盾完成了证明。
+\end{proof}
+
+\begin{lem}
+    对任意元素 $g \in G$，$|\C_G(g)| \neq 5$。
+\end{lem}
+
+\begin{proof}
+    假设不然，即存在 $g\in G$ 使得 $|\C_G(g)|=5$。
+    由引理 \ref{Sylp}，$\gen{g}$ 是 $G$ 的 Sylow $5$-子群。
+    由于 $G$ 是 $ah$-群，$G$ 中所有 $5$-元素都共轭。
+    因此，当 $t\geq 2$ 时，$5t\notin \Omega = \{|\C_G(x)| \mid x\in G\}$。
+    估计共轭类大小之和，有 
+    $$ |G| < [(1+\dfrac{1}{2} + \cdots)\times (1 + \dfrac{1}{3} + \cdots ) + \dfrac{1}{5}
+    - (1 + \dfrac{1}{2} +\dfrac{1}{3}+\dfrac{1}{4} +\dfrac{1}{6} +\dfrac{1}{9})]|G|
+    <\dfrac{151}{180}|G|
+    <|G|. $$
+    此矛盾完成了证明。
+\end{proof}
+
+\begin{lem}
+    对任意元素 $g \in G$，$|\C_G(g)| \neq 8$。
+\end{lem}
+
+\begin{proof}
+    假设本引理不成立，即存在元素 $g\in G$ 使得 $|\C_G(g)|=8$。
+
+{\sl (1) $|\olg|\neq 8$。 } 
+
+    假设 $|\olg|=8$。
+    由引理 \ref{trivial}，$|K|$ 不被 $2$ 整除。
+    于是 $K$ 可解。
+
+    假设 $R_i^{\olg} \neq R_i$。
+    令 $\calO = \{R_i^{\olg^n}\mid n\in \bbN\}$，$U=\bigoplus_{X\in \calO} X$。
+    于是 $|\calO|\in \{1,2,4,8\}$。
+    
+    假设 $|\calO|=8$。于是 $\C_U(\olg)$ 包含一个同构于 $R_i$ 的子群，矛盾。
+    
+    假设 $|\calO|=4$。于是 $\C_U(\olg)$ 包含一个同构于 $\C_{R_i}(x)$ 的子群，
+    其中 $x$ 是 $\Aut(R_i)$ 中阶为 $2$ 的元素，
+    这里把 $R_i$ 看作 $\Aut(R_i)$ 的子群。
+    此时，$\olg$ 与 $\olg^2$ 都不在 $R$ 中。
+    故 $\C_R(\olg)=\C_{\olG}(\olg)\cap R = \{1\}$ 或 $\{1,\olg^4\}$。
+    然而由 \cite[Code 1]{Git}，
+    无论 $R_i\cong A_5, A_6$ 还是 $\PSp_4(3)$，都有 $|\C_{R_i}(x)|\geq 4$，矛盾。
+    
+    假设 $|\calO|=2$。于是 $|\C_{R}(\olg)|\leq 4$。
+    由 \cite[Code 1]{Git}，
+    $\PSp_4(3)$ 的每个阶为 $2$ 或 $4$ 的自同构
+    在 $\PSp_4(3)$ 中的不动点子群阶至少为 $8$，矛盾。
+    故 $R_i$ 必同构于 $A_5$ 或 $A_6$。
+    在这些情形下，$\olg$ 在 $U\rtimes \gen{\olg}$ 中的中心化子阶至少为 $8$，
+    这迫使 $R=U$。
+    注意 $\olG$ 是满足 $U\leq \olG \lesssim \Aut(U)$ 的群。
+    当 $R\cong A_6\times A_6$ 时，
+    借助 \cite[Code 7]{Git} 可以验证，对所有可能的 $\olG$，
+    $\olG$ 中都不存在阶为 $8$ 的自中心化元。
+    故 $R\cong A_5\times A_5$。
+    此外，借助 \cite[Code 3]{Git} 可以验证 $\olG\cong \Aut(A_5\times A_5)$。
+
+    选取 $G$ 的正规子群 $T\leq K$ 使得 $K/T$ 是 $G$ 的主因子。
+    则 $K/T$ 可看作 $\olG$ 的不可约 $3$- 或 $5$-模。
+    由 \cite[Code 8]{Git}，$G/T$ 不可能既是有理群又满足 $|\C_{G/T}(gT)|=8$。
+    此矛盾表明 $R\not\cong A_5\times A_5$。
+    故对所有 $i=1,\ldots,k$ 有 $R_i^{\olg}=R_i$。
+
+    容易验证对 $i=1,\ldots,k$ 有 $|\C_{R_i}(\olg)|>1$。
+    由于 $\C_R(\olg)\leq \gen{g}$ 是循环群，有 $R=R_1$。
+    由于 $\overline{G}\leq \Aut(R)$ 是含有阶为 $8$ 的自中心化元的有理群，
+    $\overline{G}$ 必同构于 $\Aut(A_6)$ 或 $\Aut(\PSp_4(3))$。
+
+    假设 $\olG \cong \Aut(A_6)$。
+    由于 $\Aut(A_6)$ 含有阶为 $6$ 的自中心化元，
+    记 $Y$ 为其共轭类在 $G$ 中的完全原像。
+    由引理 \ref{Orbit}，有
+    $$\sum_{i=1}^{l} \dfrac{1}{|\C_G(x_i)|} = \dfrac{1}{6},$$
+    其中 $x_1, \ldots, x_l$ 是 $Y$ 中各个不同 $G$-共轭类的代表元。
+    对 $i=1,\ldots,l$，由于 $\overline{x}_i$ 的阶为 $6$，有
+    $6$ 整除 $|x_i|$，从而 $6$ 整除 $|\C_G(x_i)|$。
+    由于 $K$ 是 $\{3,5\}$-群，对 $i=1,\ldots,l$ 有 $|\C_G(x_i)|_2 = 2$。
+    此外，由于对 $i=1,\ldots,l$ 有 $|\C_G(x_i)| \neq 6$，有
+    $$\sum_{i=1}^{l}\dfrac{1}{|\C_G(x_i)|} \leq \dfrac{1}{6} \left[ \left(1 + \dfrac{1}{3} + \dfrac{1}{9} + \cdots\right)\left(1 + \dfrac{1}{5} + \dfrac{1}{25} + \cdots\right) - 1 \right] = \dfrac{1}{6} \left(\dfrac{3}{2} \cdot \dfrac{5}{4} - 1\right) < \dfrac{1}{6}.$$
+    此矛盾表明 $\olG \not\cong \Aut(A_6)$。
+
+    同理，由于 $\PSp_4(3)$ 中存在阶为 $9$ 的自中心化元，且对任意元素 $x \in G$ 都有 $|\C_G(x)| \neq 9$，
+    同样可得 $\olG \not\cong \PSp_4(3)$。
+    故 $|\olg| \neq 8$。
+
+\medskip
+{\sl (2) $|\olg|\neq 4$。 } 
+
+    假设 $|\olg|=4$，下面通过若干步骤导出矛盾。
+
+{\sl (2.1) $\overline G$ 同构于下列群之一：
+$S_5$、$S_6$ 与 $\Aut(A_6)$。} 
+    
+    令 $\calO = \{R_1^{\olg^n}\mid n\in \bbN\}$，$M=\bigoplus_{X\in \calO} X$。
+    假设 $|\calO|>1$。
+    由于 $\olg$ 的阶为 $4$ 且 $R_1^{\olg} \neq R_1$，可得 $|\calO|\in \{2,4\}$。
+    假设 $|\calO|=4$。
+    于是 $\C_M(\olg)$ 包含一个同构于 $R_1$ 的子群，矛盾。
+    若 $|\calO|=2$，
+    则 $\C_M(\olg)$ 包含一个同构于 $\C_{R_1}(\olg^2)$ 的子群。
+    注意 $|\C_{\olG}(\olg)|\leq |\C_G(g)|=8$。
+    由 \cite[Code 1]{Git}，$R_1$ 必同构于 $A_5$ 或 $A_6$。
+    此外，这迫使 $k=2$，从而 $R=M$。
+    然而由 \cite[Code 3, Code 7]{Git}，
+    在满足 $R\leq \olG\leq \Aut(R)$ 的有理群 $\olG$ 中，
+    当 $R\cong A_5\times A_5$ 或 $R\cong A_6\times A_6$ 时，
+    唯一满足 $|\C_{\olG}(\olg)|=8$ 的情形是 $\olG\cong A_5\rtimes S_5$。
+    这与 $K$ 的定义矛盾。
+    因此，必有 $R_i^{\olg}=R_i$（$i=1,\ldots,k$）。
+    
+    若 $R_1\cong \PSp_4(3)$，则由 \cite[Code 1]{Git}，
+    $\olg$ 作为内自同构作用在 $R_1$ 上，
+    这迫使 $R=R_1$ 且 $\olG\cong \Aut(\PSp_4(3))$。
+    然而 $\Aut(\PSp_4(3))$ 中任意阶为 $4$ 的元素的中心化子阶都大于 $8$。
+    此矛盾表明 $R_i$ 同构于 $A_5$ 或 $A_6$。
+    若 $\olg$ 作为内自同构作用在 $R_1$ 上，
+    则由 \cite[Code 1]{Git}，$R_1\cong A_6$ 且 $k=1$。
+    故可假设 $\olg$ 作为外自同构作用在 $R_1$ 上。
+    于是对 $1\leq i\leq k$ 有 $|\C_{R_i}(\olg)|\geq 2$。
+    若 $k\geq 3$，则 $|\C_R(\olg)|\geq 8$。
+    由于 $\olg \notin R$，有 $|\C_{\olG}(\olg)|\geq 16$，矛盾。
+    因此 $k\leq 2$。
+    同理，由 \cite[Code 3, Code 7]{Git}，得 $k\neq 2$。
+    因此，$R\cong A_5$ 或 $A_6$，(2.1) 成立。
+
+\medskip
+{\sl (2.2) $K$ 可解。 } 
+    
+    令 $B$ 为 $G$ 的可解根，
+    并记 $\wtG=G/B$。
+    选取 $\wtG$ 的极小正规子群 $W = W_1 \times \dots \times W_m$，
+    其中 $W_1, \dots, W_m$ 是互相同构的非阿贝尔单群。
+    元素 $\wtg$ 作用在 $W$ 上。
+    由于 $|\olg|=4$ 且 $|\C_G(g)|=8$，有 $|\C_{K}(g)|\leq 2$。
+    故 $|\C_W(\wtg)|\leq 2$。
+    因此，由 \cite[Code 1]{Git}，$m=1$ 且 $W$ 同构于 $A_5$ 或 $A_6$。
+    令 $E$ 为 $G$ 的正规子群，使得 $E/W\cong \wtK\cap \C_{\wtG}(W)$。
+    有 
+    $$G/E\cong \wtG/\wtE \lesssim \wtG/\wtK \times \wtG/\C_{\wtG}(W)
+        \lesssim \olG \times \Aut(W).$$
+    显然 $G/E$ 是有理群，且含有中心化子阶为 $4$ 或 $8$ 的元素。
+    由 \cite[Code 3, Code 7, Code 9]{Git}，$G/E\cong (A_5\times A_5).C_2$。
+    若 $E$ 不可解，则由上述同样的论证，
+    容易得到 $|\C_G(g)|>8$，矛盾。
+    故 $E=B$，从而 $G/E=\wtG$。
+
+    取 $T\leq B$ 使得 $B/T$ 是 $G$ 的主因子。
+    则 $B/T$ 可看作 $\wtG$ 的不可约 $2$-、$3$- 或 $5$-模。
+    由 \cite[Code 10]{Git}，$G/T$ 不可能既是有理群又满足 $|\C_{G/T}(gT)|=8$。
+    故 $K$ 必可解。
+
+\medskip
+{\sl (2.3) $ \olG \not\cong S_6$ 或 $\Aut(A_6)$。故 $\olG\cong S_5$。 } 
+
+    由 \cite[Code 11]{Git} 可以验证，
+    当 $\overline{G} \cong S_6$ 或 $\Aut(A_6)$ 时，
+    $\overline{G}$ 对不可约 $2$-、$3$- 或 $5$-模的任何扩张
+    都不可能既是有理群又含有中心化子阶为 $8$ 的元素。
+    故 (2.3) 成立。
+
+\medskip
+{\sl (2.4) 设 $N\teq G$ 满足 $N\leq K$ 且 $K/N$ 是 2-群。
+    则 $G/N$ 同构于 $C_2\times S_5$。} 
+
+    由引理 \ref{KS5}，$K/N>1$。
+    假设 $G/N = V_2.V_1.\olG$，
+    其中 $V_1$ 与 $V_2$ 分别是 $\olG$ 与 $V_1.\olG$ 的不可约 2-模。
+    由引理 \ref{KS5}，
+    $V_1.\olG$ 同构于下列群之一：
+    $C_2\times S_5$、$[1920, 240993]$ 与 $[1920, 240996]$。
+    
+    若 $V_1.\olG\cong C_2\times S_5$，则 $V_1.\olG$ 的不可约 2-模
+    的阶为 $2$ 与 $16$。
+    由 \cite[Code 12]{Git}，若 $|V_2|=2$，唯一有理的情形是
+    $C_2\times C_2\times S_5$，它不含中心化子阶为 $8$ 的元素；
+    若 $|V_2|=16$，所有可能的扩张同样不含这样的元素。
+    故此情形不可能。
+
+    故 $V_1.\olG$ 同构于 $[1920,240993]$ 或 $[1920,240996]$。
+    对这两个群，不可约 2-模的阶都是 $2$ 与 $16$。
+    由 \cite[Code 13]{Git}，若 $|V_2|=2$，
+    则 $V_2.V_1.\olG$ 唯一可能的有理情形是
+    $C_2\times (V_1.\olG)$，它不含中心化子阶为 $8$ 的元素。
+    故 $|V_2|=16$。
+    此时，$V_2.V_1.A_5$ 是完全群，且 $G/N$ 同构于 $\Aut(V_2.V_1.A_5)$ 的子群。
+    由 \cite[Code 13]{Git}，这样的群 $G/N$ 不可能既是有理群
+    又含有中心化子阶为 $8$ 的元素，矛盾。
+
+    还需排除 $G/N\cong [1920,240993]$ 或 $[1920,240996]$ 的情形。
+    选取 $J\leq N$ 使得 $J\teq G$ 且 $N/J$ 是 $G$ 的主因子。
+    由前面的论证，$N/J$ 不是 2-群，因此它是 $3$- 或 $5$-群。
+    然而 \cite[Code 14]{Git} 表明，
+    $[1920,240993]$ 或 $[1920,240996]$ 通过不可约 $3$- 或 $5$-模的任何扩张
+    都不可能既是有理群又含有中心化子阶为 $8$ 的元素。
+    故 $G/N\cong C_2\times S_5$，(2.4) 成立。
+    
+\medskip
+{\sl (2.5) $G\cong (C_3^n\rtimes C_2)\times S_5$。故它不是 $ah$-群。}
+
+    取 $D \leq N$ 使得 $D \te G$ 且 $N/D$ 是 $G$ 的主因子。 
+    由 (2.4)，$N/D$ 可看作 $G/N \cong C_2 \times S_5$ 的不可约 $3$- 或 $5$-模。
+    假设 $N/D$ 是 $5$-群。
+    由 \cite[Code 15]{Git} 可以验证，
+    $G/D$ 不可能既是有理群又含有中心化子阶为 $8$ 的元素。
+    故 $N/D$ 必为 3-群。
+
+    令 $L\leq N$ 为 $G$ 的使 $N/L$ 为 $3$-群的最小正规子群。
+    由引理 \ref{C2S5}，$G/L\cong (C_3^n\rtimes C_2)\times S_5$，其中 $n\geq 1$。
+    由引理 \ref{S3S5}，$L=1$。
+    因此，$G\cong (C_3^n\rtimes C_2)\times S_5$。
+    显然 $G$ 不是 $ah$-群。
+    故 (2) 成立。
+
+\medskip    
+{\sl (3) $|\olg|\neq 2$。 }
+
+    假设 $|\olg|=2$。
+    容易验证 $\olG\cong S_5$。
+    特别地，$\olg$ 在 $S_5$ 中的轮换型为 $(1,2)(3,4)$，
+    $|\C_{\olG}(\olg)|=8$，且 $\olg$ 落在 $\olG$ 的正规子群 $A\cong A_5$ 中。
+    设 $H<K$ 是 $G$ 的正规子群，使得 $K/H$ 是 $G$ 的主因子，
+    并记 $\widetilde G=G/H$。
+
+    假设 $\widetilde K$ 不可解。
+    有 $\widetilde K=L_1\times\cdots\times L_n$，
+    其中 $L_1,\ldots,L_n$ 是互相同构的非阿贝尔单群，
+    每个都同构于 $A_5$、$A_6$ 或 $\PSp_4(3)$ 之一。
+    由于 $\widetilde g\notin \widetilde K$ 且
+    $|\C_{\widetilde G}(\widetilde g)|\leq |\C_G(g)|=8$，
+    有 $|\C_{\widetilde K}(\widetilde g)|\leq 4$。
+
+    若 $L_1^{\widetilde g}\neq L_1$，则可假设
+    $L_1^{\widetilde g}=L_2$。
+    此时 $\widetilde g^2\in \widetilde K$。
+    由引理 \ref{Centre2}，$\C_{L_1L_2}(\widetilde g)$ 包含一个
+    同构于 $\C_{L_1}(\widetilde g^2)$ 的子群，
+    由 \cite[Code 1]{Git} 其阶至少为 $4$。
+    故 $n=2$。
+    由于 $\widetilde G/\C_{\widetilde G}(\widetilde K)\lesssim \Aut(\widetilde K)$
+    且 $\olg$ 落在 $\olG$ 的正规子群 $A\cong A_5$ 中，
+    有 $\widetilde g\in \C_{\widetilde G}(\widetilde K)\widetilde K$。
+    这与 $L_1^{\widetilde g}\neq L_1$ 矛盾。
+
+    因此对 $i=1,\ldots,n$ 有 $L_i^{\widetilde g}=L_i$。
+    由 \cite[Code 1]{Git}，对每个 $i$ 有 $|\C_{L_i}(\widetilde g)|\geq 2$，
+    从而 $n\leq 2$。
+    于是 $\widetilde G\cong (P\times Q)\rtimes C_2$，
+    其中 $Q\cong A_5$ 且 $\widetilde g\in P\times Q$。
+    容易验证 $|\C_{P\times Q}(\widetilde g)|>8$，
+    矛盾。
+    故 $\widetilde K=K/H$ 可解。
+
+    由引理 \ref{KS5}，$\widetilde K$ 是 $2$-群，且 $\widetilde G$
+    同构于 $C_2\times S_5$、$[1920,240993]$ 或 $[1920,240996]$ 之一。
+    然而 \cite[Code 16]{Git} 表明，在这三个群中的每一个里，
+    每个在 $S_5$ 中像的轮换型为 $(1,2)(3,4)$ 的元素，其中心化子
+    阶都大于 $8$。
+    这与 $|\C_{G/H}(gH)|\leq |\C_G(g)|=8$ 矛盾。
+\end{proof}
+
+\begin{lem}
+    $G$ 不含满足 $|\C_G(g_1)|=10$ 且 $|\C_G(g_2)|=15$ 的一对元素 $g_1$ 与 $g_2$。
+\end{lem}
+
+\begin{proof}
+    假设 $\{10,15\}\subset \N(G)$。 
+    设 $g_1,g_2\in G$ 使得 $|\C_G(g_1)|=10$，$|\C_G(g_2)|=15$。 
+    可假定 $|g_1|=10$ 且 $|g_2|=15$。 
+    令 $g_1=h_1 f_1$，$g_2=h_2 f_2$，其中 $h_1=g_1^5$，$f_1 = g_1^2$，$h_2 = g_2 ^5$，$f_2= g_2^3$。
+    由引理 \ref{Centre} 可知，$\overline g_1$、$\overline g_2$ 非平凡。 
+
+{\sl  (1) $k=1$ 且 $\olG\in\{S_5, S_6, \Aut(A_6), \Aut(\PSp_4(3))\}$。 } 
+    
+    假设 $k>2$。 
+    容易证明，
+    此时对任意阶为 $2, 5$ 或 $10$ 的元素 $x\in \overline{G}$，
+    都有 $|\C_{\overline{G}}(x)|>10$。
+    特别地，$|\C_{\overline G}(\overline g_1)|>10$，矛盾。
+
+    假设 $k=2$。
+    假设 $R_1^{\overline g_1}=R_1$。 
+    若 $|\overline g_1|=5$ 或 $10$，则对 $i=1,2$ 有 $|\C_{R_i}(\overline g_1)|\geq 5$，
+    从而 $|\C_{\olG}(\overline g_1)|\geq 25$，矛盾。
+    若 $\overline g_1 =  \overline h_1$，
+    则由 \cite[Code 1]{Git}，对 $i=1,2$ 有 $|\C_{R_i}(\overline g_1)|\geq 4$，
+    这意味着 $|\C_R(\overline g_1)|\geq 16$，同样矛盾。
+    故 $R_1^{\overline g_1}=R_2$。
+    若 $R\cong \PSp_4(3)\times \PSp_4(3)$，则 $\olg_2\in R$。
+    显然 $|\C_{\olG}(\olg)|>15$，矛盾。
+    故 $R\cong A_5\times A_5$ 或 $A_6\times A_6$。
+    由于 $\olG$ 是有理群，且 $|\C_{\olG}(\overline g_1)|\leq 10$、$|\C_{\olG}(\overline g_2)|\leq 15$，
+    由 \cite[Code 3, Code 7]{Git}，得 $\overline G\cong (A_5\times A_5)\rtimes (C_2\times C_2)$。
+    此外，有 $|\C_{\olG}(\overline g_1)|=10$，$|\C_{\overline{G}}(\overline g_2)|=15$。
+
+    假设 $5$ 整除 $|K|$。 
+    令 $T\leq K$ 为 $G$ 的使得 $|K/T|$ 被 $5$ 整除的最大正规子群。 
+    记 $\wtG=G/T$，并取 $A\leq K$ 使得 $\wtA$ 是 $\wtG$ 的极小正规子群。 
+    于是 $|\wtA|$ 被 $5$ 整除，且 $K/A$ 是 $\{2,3\}$-群。 
+    假设 $\wtA$ 非阿贝尔。则 $\wtA$ 是非阿贝尔单群的直积。 
+    由引理 \ref{Centre2}，有 $|\C_{\widetilde{A}}(\widetilde g_1)|>1$。
+    由于 $\wth_1, \wtf_1\notin \wtA$， 
+    有 $|\C_{\widetilde{G}}(\widetilde g_1)|> 10$，矛盾。 
+    因此，$\wtA$ 是初等阿贝尔 $5$-群。 
+    记 $\whG=G/A$。 
+    
+    假设 $\C_{\whK}(\widehat f_1)>1$。
+    由于 $|\C_{\whG}(\widehat f_1)|_2=2$ 且 $\widehat h_1 \notin \whK$， 
+    可知 $\C_{\whK}(\widehat f_1)$ 是 $3$-群。
+    显然 $\C_{\C_{\whK}(\widehat f_1)}(\widehat h_1)=1$； 
+    否则 $|\C_{\whG}(\widehat g_1)|>10$，矛盾。
+    由于 $\widehat h_1$ 正规化 $\C_{\whK}(\widehat f_1)$， 
+   可知 $\C_{\whK}(\widehat f_1)\gen{\widehat h_1}$ 是 Frobenius 群。
+    由 $A$ 的定义，有 $\C_{\wtK}(\wtA)=\wtA$。
+    由引理 \ref{Frob}，$\widehat h_1$ 非平凡地作用在 $\wtA$ 上，矛盾。
+    故 $\C_{\whK}(\widehat f_1)=1$，这意味着 $\whK$ 幂零。
+    假设 $|\whK|_3 >1$，并令 $U\leq \whK$ 为 $\whK$ 的 Sylow $3$-子群。
+    若 $\overline h_1$ 平凡地作用在 $U$ 上，则 $\gen{\overline h_1^{\olG}}$ 平凡地作用在 $U$ 上。
+    注意 $\overline f_1\in \gen{\overline h_1^{\olG}}$。
+    于是 $\overline f_1$ 平凡地作用在 $U$ 上，这与 $\C_{\whK}(\widehat f_1)=1$ 矛盾。
+    故 $\overline h_1$ 非平凡地作用在 $U$ 上。
+    由引理 \ref{Mazurov06}，$\overline h_1$ 在 $\wtA$ 上的作用有非平凡不动点，矛盾。
+    故 $\whK$ 是 $2$-群。
+
+    
+
+    令 $D$ 为 $\whG$ 的包含于 $\whK$ 中的极小正规子群。
+    于是 $D$ 是初等阿贝尔 $2$-群。
+    由引理 \ref{Go}，有 $D=\C_D(\gen{\whh_2})\times [D, \gen{\whh_2}]$。
+    若 $D=\C_D(\gen{\whh_2})$，则 $\gen{{\whh_2}^{\whG}}$ 也中心化 $D$，
+    这意味着 $\whf_2$ 中心化 $D$，矛盾。
+    故 $[D,\gen{\whh_2}]>1$，
+    且 $[D,\gen{\whh_2}]\gen{\whh_2}$ 是 Frobenius 群。
+    由引理 \ref{Frob}，$\whh_2$ 在 $\wtA$ 中有非平凡不动点，矛盾。
+    故 $5\notin \pi(K)$。
+
+    
+
+    
+    
+    
+    
+
+    注意此时，
+    $\olG$ 中任意 $5$-元素的中心化子阶都大于 $25$。 
+    因此 $G$ 中不存在中心化子阶恰为 $25$ 的元素。
+    有 
+    $$ |G| \leq [2\times \frac{3}{2}\times (1+\frac{1}{5}+\frac{1}{25}) 
+    -  (1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \frac{1}{5} + \frac{1}{6}+ \frac{1}{8} + \frac{1}{9} + \frac{1}{25})]|G|
+    = \frac{1789}{1800} |G|< |G|,$$ 
+    矛盾。
+    故 $k=1$，$(1)$ 成立。
+
+{\sl  (2) $\overline {g}_2=\overline f_2$。 } 
+
+    由于 $\olG$ 中不存在阶为 $15$ 的元素，
+    有 $\olg_2 = \olh_2$ 或 $\olf_2$。
+    假设 $\olg_2 = \olh_2$。
+    由于 $|\C_{\olG}(\olg_2)|\leq |\C_G(g_2)|=15$，
+    有 $\olG \cong S_5$。
+    
+    令 $P=\gen{f_2}$。
+    假设 $P$ 落在 $G$ 的某个阿贝尔合成因子中。
+    则 $P$ 也落在 $\C_G(h_2)$ 的某个阿贝尔合成因子中。
+    由于 $|\C_G(h_2)|_5=5$，$\C_G(h_2)$ 必可解。
+    令 $M=\rmO_{5'}(\C_G(h_2))$。 
+    有 $PM/M$ 在 $\C_G(h_2)/M$ 中是自中心化的。
+    由引理 \ref{CGU}，$\C_G(h_2)$ 是 $3'$-qr 群。 
+    于是 $(\C_G(h_2)/M)/(PM/M)\cong \Aut(P)\cong C_4$。
+    故 $\C_G(h_2)/M\cong C_5\rtimes C_4$，
+    而它不是 $3'$-qr 群，矛盾。
+    因此，$P$ 落在 $G$ 的某个非阿贝尔主因子中，
+    记该主因子为 $W$。
+    
+    我们证明 $W$ 必是 $\olG$ 的因子 $R$。
+    假设不然。则存在 $G$ 的正规子群 $Y<X\leq K$，
+    使得 $W=X/Y$ 是 $G$ 的非阿贝尔主因子。
+    令 $L/Y=\C_{G/Y}(W)\cap K/Y$。
+    记 $\whG=G/L$，$\whX=XL/L$。
+    则 $\whX\cong W$。
+    令 $\whX=U_1\times \cdots \times U_m$，
+    其中 $U_1,\ldots, U_m$ 每个都同构于 $A_5$、$A_6$ 或 $\PSp_4(3)$ 之一。
+    此外，
+    $$ \whG \cong (G/Y)/(\C_{G/Y}(W)\cap K/Y)
+        \lesssim \Aut(W)\times \olG
+        \cong ((\Aut(U_1))^m\rtimes S_m)\times S_5. $$
+
+    假设 $R$ 非平凡地作用在 $W$ 上，即 $\whG\lesssim \Aut(W)$。
+    于是 $m\geq 5$。
+    显然 $\whf_2\neq 1$ 且 $\whf_2\in \whX$。
+    令 $\whf_2=u_1\cdots u_m$，其中对 $i=1,\ldots,m$ 有 $u_i\in U_i$。
+    若存在某个 $i$ 使得 $u_i=1$，
+    则 $U_i\leq \C_{\whX}(\whf_2)$，
+    这意味着 $|\C_{\whG}(\whg_2)|_3\geq 9$，
+    矛盾。
+    故对每个 $i$ 有 $u_i\neq 1$。
+    由于 $\whh_2$ 中心化 $\whf_2$，
+    $\whh_2$ 在任何被 $\whh_2$ 稳定的 $U_i$ 上的作用必为平凡。
+    若 $U_i^{\whh_2} \neq U_i$，则由引理 \ref{Centre2}，
+    $\whh_2$ 在 $U_iU_i^{\whh_2}U_i^{{\whh_2}^2}$ 中的中心化子包含一个同构于 $U_i$ 的子群。
+    故 $|\C_{\whX}(\whh_2)|_5\geq 25$，从而 $|\C_{\whG}(\whg_2)|_5\geq 25$，矛盾。
+    因此 $R$ 平凡地作用在 $\whX$ 上。
+
+    
+    由于 $|\C_{\whG}(\whh_2)|_5\leq 5$ 且 $|\C_{\whG}(\whf_2)|_3=3$，
+    容易得到 $m=1$，
+    且 $\whG \cong (A_l\times A_5).C_2$，其中 $l\in\{5,6\}$；否则 $|\C_F(\whg_2)|>15$，矛盾。
+    可以验证，对任意 $x\in F$，若 $|x|=2, 5$ 或 $10$，则 $|\C_F(x)|>10$。
+    故 $|\C_{\whG}(\whg_1)|>10$，矛盾。
+    因此，$W=R$，从而 $|\overline g_2|_5=5$。
+    由于 $\olG$ 中不存在阶为 $15$ 的元素，有 $|\overline g_2|=5$，
+    这与 $\olg_2=\olh_2$ 矛盾。
+    因此 $\overline {g}_2=\overline f_2$。
+
+{\sl  (3) $\overline g_1\neq \overline h_1$。 } 
+
+    假设 $\olg_1 = \olh_1$。 
+    由于 $|\C_{\olG}(\olg_1)|\leq |\C_G(g_1)|=10$，
+    有 $\olG\cong S_5$ 且 $\olg_1\in R$。 
+    设 $T<K$ 是 $G$ 的正规子群，使得 $K/T$ 是 $G$ 的主因子。
+    记 $\wtG=G/T$。
+    假设 $\wtK=K/T$ 非阿贝尔。
+    有 $\wtK\cong U_1\times \cdots \times U_m$，
+    其中 $U_1, \ldots, U_m$ 每个都同构于 $A_5$、$A_6$ 与 $\PSp_4(3)$ 之一。
+
+    有 $\wtG/\C_{\wtG}(\wtK)\lesssim \Aut(\wtK) \cong (\Aut(U_1))^m \rtimes S_m$。
+    假设 $R$ 非平凡地作用在 $\wtK$ 上。
+    可选取 $U_1$ 使得 $U_1^{\wth_1}\neq U_1$。
+    由引理 \ref{Centre2}，
+    $\wth_1$ 在 $U_1U_1^{\wth_1}$ 中的中心化子包含一个同构于 $U_1$ 的子群。
+    由于 $\olh_1$ 在 $\olG\cong S_5$ 中的轮换型为 $(1,2)(3,4)$，
+    $\wth_1$ 作用在 $\wtK$ 的各直因子上的方式是两个不相交对换的乘积。
+    故 $|\C_{\wtK}(\wth_1)|_5\geq 25$，
+    这意味着 $|\C_{\wtG}(\wtg_1)|>10$。
+    此矛盾表明 $R$ 平凡地作用在 $\wtK$ 上。
+    若 $\wtf_1=1$，
+    则 $|\C_{\wtG}(\wtg_1)|=|\C_{\wtG}(\wth_1)|\geq |\wtK|>10$，矛盾。
+    故 $\wtf_1 \neq 1$ 且 $\wtf_1\in \wtK$。
+    于是 $|\C_{\wtG}(\wtg_1)|\geq |\gen{\wtf_1}||\C_R(\olh_1)|=20$，同样矛盾。
+    故 $\wtK$ 阿贝尔。
+    
+    由引理 \ref{KS5}，
+    $\wtG$ 同构于
+    $C_2\times S_5$、$[1920, 240993]$ 或 $[1920, 240996]$ 之一。
+    由于 $\wtg_1$ 是阶为 $2$ 的元素，容易在这三个群中
+    逐个检验到 $|\C_{\wtG}(\wtg_1)|\geq 16$，矛盾。   
+    故 (3) 成立。
+
+{\sl  (4) $5$ 不整除 $|K|$。 } 
+
+    假设 $5$ 整除 $|K|$。 
+    令 $N\teq K$ 为 $K$ 的所有 Sylow $5$-子群生成的子群。
+    选取 $T\teq G$ 且 $T\leq N$，使得 $N/T$ 是 $G$ 的主因子。
+    记 $\wtG=G/N$，$\whG=G/T$。
+    由 $N$ 的定义，$\whN=N/T$ 是单群的直积，且 $5$ 整除 $|\whN|$。 
+    若 $\whN$ 非阿贝尔，则可如步骤 (2) 那样得到矛盾。
+    故 $\whN$ 阿贝尔。
+    
+    假设对某个 $i\in\{1,2\}$ 有 $|\wtg_i|=5$。 
+    有 $|\whg_i|=5$。 
+    然而 $|\whG|_5\geq 25$，从而 $|\C_{\whG}(\whg_i)|_5\geq 25$，矛盾。 
+    故对 $i=1,2$ 有 $|\wtg_i|\neq 5$。
+    由步骤 (2) 与 (3)，对 $i=1,2$ 有 $|\wtg_i|=|g_i|$。
+
+    由于 $|\wtG|_5=5$，$\wtG$ 中所有阶为 $5$ 的元素都共轭。
+    因此，不妨假设 $\wtf_1=\wtf_2$。
+    有 $|\C_{\wtG}(\wtf_1)|_2=2$ 且 $|\C_{\wtG}(\wtf_1)|_3=3$。
+    显然 $\wth_1$ 与 $\wth_2$ 不互相中心化。
+    因此，$\C_{\wtG}(\wtf_1)=\gen{\wtf_1, \wth_1, \wth_2}\cong C_5\times S_3$。 
+    故 $\gen{\wth_1, \wth_2}\cong S_3$ 是 Frobenius 群。
+    若 $\C_{\whN}(\whh_2)>1$，则 $|\C_{\whG}(\whh_2)|_5\geq 25$，
+    这意味着 $|\C_{\whG}(\whg_2)|_5\geq 25$，矛盾。
+    故 $\C_{\whN}(\whh_2) = 1$。
+    由引理 \ref{Frob}，$\whh_1$ 在 $\whN$ 上有非平凡不动点。
+    于是 $|\C_{\whG}(\whh_1)|_5 \geq 25$，同样矛盾。
+    因此 $5$ 不整除 $|K|$。 
+
+{\sl  (5) 最终矛盾。 } 
+
+  由于 $|G|_5=5$，有 
+  $$ |G| < [2\times \frac{3}{2}\times (1+\frac{1}{5}) 
+    -  (1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \frac{1}{5} + \frac{1}{6}+ \frac{1}{8} + \frac{1}{9})]|G|
+    = \frac{329}{360} |G|< |G| .$$
+此矛盾完成了证明。
+\end{proof}
+
+\begin{proof}[主定理的证明]
+    若 $G$ 可解，则由关于可解群的已知结果，$G\cong S_3$。
+    故可假设 $G$ 不可解。
+    令 $\Omega=\{|\C_G(x)|\mid x\in G\}$。
+    由于 $G$ 是 $ah$-群，$\Omega$ 中的元素与 $G$ 的共轭类一一对应。
+    因此
+    $$
+        |G|=\sum_{m\in \Omega}\frac{|G|}{m}.
+    $$
+    由上述引理，
+    $1,2,3,4,5,6,8,9\notin \Omega$。
+    此外，$10$ 与 $15$ 不能同时属于 $\Omega$。
+    估计共轭类大小之和，有
+    $$
+        |G| <
+        \left[
+        2\times \frac{3}{2}\times \frac{5}{4}
+        -
+        \left(
+        1+\frac{1}{2}+\frac{1}{3}+\frac{1}{4}+\frac{1}{5}
+        +\frac{1}{6}+\frac{1}{8}+\frac{1}{9}+\frac{1}{15}
+        \right)
+        \right]|G|
+        =
+        \frac{359}{360}|G|<|G|,
+    $$
+    矛盾。
+    这就完成了证明。
+\end{proof}
+    

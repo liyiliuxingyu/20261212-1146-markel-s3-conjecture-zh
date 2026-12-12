@@ -1,0 +1,297 @@
+\section{小中心化子与齐次交错基座}\label{sec:homogeneous}
+
+对 \(p=7,11,13\)，分别取 \(M_p=24,40,64\)。
+对 \([17,131]\) 中的素数，如下定义 \(M_p\)。
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\(p\) & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43 & 47\\
+\(M_p\) & 98 & 136 & 192 & 255 & 338 & 425 & 528 & 651 & 800\\
+\bottomrule
+\end{tabular}
+\end{center}
+对 \(53\le p\le131\)，取 \(M_p=(p-1)^2/2-1\)。
+
+\begin{lemma}[小中心化子]\label{lem:smallcentralizer}
+设 \(G\ne1\) 为有限反齐性群，\(p=\max\pi(G)\)。对任意满足
+\begin{equation}\label{eq:tail}
+ Z(p)-\sum_{\substack{1\le d\le M\\ \pi(d)\subseteq\mathcal P_p}}
+                      \frac1d<1,
+\end{equation}
+的整数 \(M\ge1\)，存在 \(g\in G\) 使 \(d(g)\le M\)。
+特别地，当 \(p\in\{7,11,13\}\) 以及 \(17\le p\le131\) 时，取 \(M=M_p\) 该结论成立。
+\end{lemma}
+
+\begin{proof}
+所有分母 \(d(g)\) 的素支撑都在 \(\mathcal P_p\) 中。
+若它们全都超过 \(M\)，则把引理~\ref{lem:reciprocal} 用于 \(E=G\) 会以 \eqref{eq:tail} 的左端作为 \(1\) 的上界。对 \(M_p\) 的有限比较 \eqref{eq:tail} 在附录~\ref{sec:algorithm} 中检验。例如，当 \(p=7\) 时，
+\(Z(7)=2\cdot(3/2)\cdot(5/4)\cdot(7/6)=35/8\)。对 \(M_7=24\) 的求和用到整数
+\[
+ 1,2,3,4,5,6,7,8,9,10,12,14,15,16,18,20,21,24.
+\]
+所得的尾部为 \(325/336<1\)。
+\end{proof}
+
+\begin{proposition}[齐次交错商]\label{prop:homogeneous}
+设 \(G\) 为有限反齐性群，且在既不同构于 \(1\) 也不同构于 \(S_3\) 的有限反齐性群中阶最小。
+设 \(p=\max\pi(G)\)，并假定 \(17\le p\le131\)。
+取引理~\ref{lem:smallcentralizer} 中的 \(M=M_p\)，并记
+\[
+B=\max(7,\lfloor M/p\rfloor+4),\qquad
+T=O_{\mathcal P_B}(G),\qquad Q=G/T,\qquad N=\Soc(Q).
+\]
+则 \(\Rad(Q)=1\)，且
+\[
+N\cong A_n^h,\qquad
+ p\le n<p^+,\qquad h\ge2,\qquad h(n-3)\le M,\qquad h\le B.
+\]
+\end{proposition}
+
+\begin{proof}
+记 \(R=\Rad(G)\)。若 \(v_p(|G|)=1\)，则由推论~\ref{cor:firstpower}，\(G/R\) 的基座是单个阶被 \(p\) 整除的单因子。由合成因子列表，它必为 \(A_n\)，其中 \(p\le n<p^+\)。对这一有限范围内的每个 \(p,n\)，脚本都找到素数 \(r\) 满足 \(n/2<r\le n-4\)。
+由引理~\ref{lem:rational}，这样的素数都与 \(|R|\) 互素，因此引理~\ref{lem:markers} 排除了 \(v_p(|G|)=1\) 的情形。
+
+由 \(M<(p-1)^2/2\) 得 \(B<p\)，故 \(v_p(|Q|)=v_p(|G|)\ge2\)。\(Q\) 的可解根的素因子属于 \(\{2,3,5\}\)，因而平凡。基座的每个单因子都是 \(A_a\)（\(a>B\)）：若出现被禁止的类型，则把所有该类型的因子相乘会给出 \(Q\) 的一个正规子群。
+
+由引理~\ref{lem:smallcentralizer}，选取 \(g\) 使 \(d(g)\le M\)。记其像为 \(g_0\)。
+若 \(Q\) 的因子轮换像的阶被 \(p\) 整除，则该像中一个 \(p\) 阶元素会在一个轨道上至少移动某一类型 \(A_a\) 的 \(p\) 个因子。由 \eqref{eq:alt} 与 \eqref{eq:sumcycles}，该轨道内的 \(g_0\)-轮换至少贡献
+\(p(a-3)>M\)。至于严格不等式，\(a-3\ge B-2>M/p\)。外自同构群的其余部分没有素因子 \(p\)，故 \(|Q|\) 中所有的 \(p\)-整除性都来自各单因子。
+
+由 Bertrand 公设 \(p^+<2p\)，故满足 \(p\le n<p^+\) 的因子 \(A_n\) 的 \(p\)-赋值等于 \(1\)。
+这样的因子至少有两个。它们的轮换对该下界至少贡献 \(2(p-3)\)。若还出现一个不含 \(p\) 的额外因子 \(A_a\)，则包含它的轮换额外提供一个至少为 \((a-1)/2\) 的乘子。这给出
+\[
+   d(g)\ge(p-3)(a-1)>M,
+\]
+因为 \(a-1\ge B>M/p+3\) 且 \(M/p<p-3\)。于是所有因子的阶都被 \(p\) 整除。
+
+若 \(g_0\) 在因子上的轮换至少有两个且某个 \(b_i=2\)，则由 \eqref{eq:cycles}，\(m\ge2\) 且 \(d(g)\ge
+2((p-1)/2)^2\)。若所有 \(b_i=1\)，则两个轮换给出 \(d(g)\ge(p-3)^2\)，而当 \(p\ge17\) 时它至少为
+\((p-1)^2/2\)。两者都与 \(M\) 的选取矛盾。单个轮换只能置换同构的因子。
+因此 \(N=A_n^h\) 且 \(d(g)\ge h(n-3)\)。
+最后，
+\[
+  h\le \frac M{p-3}
+  =\frac Mp+\frac{3M}{p(p-3)}
+  <\frac Mp+3<B .
+\]
+\end{proof}
+
+\begin{proposition}[排除 17 至 47 的素数]\label{prop:prime17}
+设 \(G\) 为有限反齐性群，且在既不同构于 \(1\) 也不同构于 \(S_3\) 的有限反齐性群中阶最小。
+设 \(p=\max\pi(G)\)。
+则 \(p\) 不在区间 \([17,47]\) 中。
+\end{proposition}
+
+\begin{proof}
+假定 \(17\le p\le47\)，并取命题~\ref{prop:homogeneous} 中的 \(M,B,T,Q\)。由 \(N=\Soc(Q)\cong A_n^h\)，
+该命题只留下有限多个数对 \((n,h)\)。脚本首先用大于
+\(B\) 的素数尝试引理~\ref{lem:markers}。对其余的数对，\(Q/N\) 嵌入 \(C_2\wr S_h\)，故 \(|T|\) 与 \(|Q/N|\) 都没有素因子 \(r>B\)。因此我们可以使用
+\[
+ v_r(d(g))\le h v_r(n!)
+ \quad\text{globally},\qquad
+ v_r(d(g))\le\sum_i v_r(c_i)
+ \quad\text{for a specified return configuration}.
+\]
+对于小于 \((p-1)^2/2\) 的候选 \(d\)，与命题证明中相同的双轮换论证迫使只有一个轮换。于是 \(h\mid d\)、
+\(d\ge h(n-3)\)，且返回必须满足
+\(a\mid d/h\) 与 \(bc\le d/h\)。检验这些条件可排除许多分母。其余的检验使用 \(h\) 的全部划分以及局部限制
+\eqref{eq:cycles}，截断值为 \(300\)。附录~\ref{sec:algorithm}
+说明这些有限检验如何在保留整个无限制尾部的同时给出严格小于 \(1\) 的上界。
+
+因此每个剩余的数对都与把引理~\ref{lem:reciprocal} 应用于整个群所得结论矛盾。
+\end{proof}
+
+\section{对数矩与至少为 53 的素数}\label{sec:moments}
+
+对整数 \(s\ge1\) 与 \(p\ge2\)，记
+\[
+ U_s(p)=\sum_{\pi(d)\subseteq\mathcal P_p}\frac{(\log d)^s}{d}.
+\]
+对 \(p\ge7\)，定义
+\[
+ L_1(p)=\sum_{j=2}^{p-2}\frac{\log j}{j}-\log 2.
+\]
+另外定义 \(D_s(p)=\sum_{a\le p-2}[z^a]B_s(z)\)，其中
+\[
+ F_j(z)=\sum_{\ell\ge2}\frac{(\log\ell)^j}{\ell}z^\ell,\qquad
+ B_0(z)=1,\qquad
+ B_s(z)=\sum_{j=1}^{s}\binom{s-1}{j-1}F_j(z)B_{s-j}(z).
+\]
+这些递推式只用到次数不超过 \(p-2\) 的项。
+
+\begin{lemma}[对数矩的上界]\label{lem:uppermoments}
+设 \(G\ne1\) 有限且反齐性，\(p=\max\pi(G)\)，并设 \(T\lhd G\)。记 \(Q=G/T\)。对均匀分布的 \(Y\in Q\)
+及每个整数 \(s\ge1\)，
+\begin{equation}\label{eq:momentupper}
+ \E[(\log|C_Q(Y)|)^s]\le U_s(p).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+取 \(g\) 在 \(G\) 中均匀分布，并设 \(Y=gT\)。
+引理~\ref{lem:fibers} 给出 \(d(g)\ge|C_Q(Y)|\)。
+按 \(G\) 的共轭类展开 \(\E[(\log d(g))^s]\)。
+分母为 \(d\) 的类贡献 \((\log d)^s/d\)，且每个分母至多出现一次。
+所有分母的支撑都在 \(\mathcal P_p\) 上，由此得到该界。
+\end{proof}
+
+\begin{lemma}[来自正规交错群乘积的矩]\label{lem:altmoments}
+设 \(Q\) 为有限群，其正规子群 \(N\cong A_n^h\)，其中 \(n\ge7\) 且 \(h\ge1\)。设 \(Y\) 在 \(Q\) 中均匀分布，
+\(p\) 为满足 \(7\le p\le n\) 的整数。则
+\begin{equation}\label{eq:firstmoment}
+ \E\log|C_Q(Y)|\ge L_1(p).
+\end{equation}
+若 \(h\ge2\)，该下界改进为 \((3/2)L_1(p)\)。
+对每个整数 \(s\ge1\)，
+\begin{equation}\label{eq:highmoment}
+ \bigl(\E[(\log|C_Q(Y)|)^s]\bigr)^{1/s}\ge D_s(p)^{1/s}-\log2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\medskip
+\noindent\textit{第一矩。}\quad 取 \(N\) 在 \(Q\) 中的一个陪集，并把 \(Y\) 条件化于该陪集。将其代表元乘以 \(N\) 中均匀分布的元素，便得到 \(A_n\) 中独立且均匀的坐标。\(Y\) 的因子置换是固定的。
+在每个因子轮换上，返回是对应坐标自同构的乘积。每个坐标在 \(S_n\) 中指定的奇偶性陪集内均匀分布，因此乘积在其奇偶性陪集内均匀分布。不同的轮换使用互不相交的坐标。因子轮换上的不动元组由第一个坐标决定，而该坐标必须被其返回固定。
+因此 \(|C_N(Y)|\) 等于各返回的不动点群阶之积。
+
+对返回 \(\alpha\)，用 \(N_j(\alpha)\) 记其 \(j\)-轮换的个数，并记 \(X(\alpha)=\sum_{j\ge2}N_j(\alpha)\log j\)。
+对称中心化子包含这些轮换的独立旋转。过渡到 \(A_n\) 至多使阶缩小两倍，故
+\[
+       \log |C_{A_n}(\alpha)|\ge X(\alpha)-\log2 .
+\]
+对 \(j\le n-2\)，在任一奇偶性中 \(j\)-轮换的期望个数为 \(1/j\)。事实上，可能的 \(j\)-轮换共有 \(\binom{n}{j}(j-1)!\) 个。对指定的一个轮换，未使用的 \(n-j\) 个点上的置换在偶与奇之间均分，故该轮换的条件概率为
+\((n-j)!/n!\)。相乘得到 \(1/j\)。
+只取一个返回即得 \eqref{eq:firstmoment}。
+若 \(h\ge2\)，我们可以利用所有返回。因子置换的轮换平均个数至少为
+\(3/2\)。若该置换群平凡，则它作用在每个元素上都有 \(h\ge2\) 个轮换。否则由 Burnside 引理，平均至少有一个不动点，且至少一半的置换非恒等，每个都还有一个轮换。条件化于一个陪集时，\(\log|C_N(Y)|\) 的均值至少为其轮换个数乘以 \(L_1(p)\)。由于 \(p\ge7\) 时 \(L_1(p)>0\)，这给出改进的界。
+
+\medskip
+\noindent\textit{高阶矩。}\quad 设对每个 \(j\) 指定了 \(m_j\) 个互不相同的 \(j\)-轮换，且 \(A=\sum_j jm_j\le p-2\)。这样的互不相交轮换的有序选取共有
+\(n!/(n-A)!\prod_j j^{-m_j}\) 个。由同样的补全论证，每个选取在任一奇偶性中的概率为 \((n-A)!/n!\)。因此联合阶乘矩 \(\E\prod_j (N_j)_{m_j}\) 等于
+\(\prod_j j^{-m_j}\)，其中
+\((N)_m=N(N-1)\cdots(N-m+1)\)。
+
+在 \(X^s\) 中，把 \(s\) 次轮换的选取标号为
+\(1,\ldots,s\)。按这些标号是否选取同一个轮换把它们分组。选取同一个长度为 \(\ell\) 的轮换的一组 \(j\) 个标号，其权重为 \((\log\ell)^j/\ell\)。因子
+\(1/\ell\) 属于阶乘矩，故对该组只用一次。为记录该组消耗了
+\(\ell\) 个点，在 \(F_j(z)\) 的定义中乘以 \(z^\ell\)。
+二项式系数选出含标号 \(1\) 的那一组的其余标号。例如
+\(B_2=F_2+F_1^2\) 取决于两个标号选取一个轮换还是两个不同的轮换。截断的系数和 \(D_s(p)\) 只使用至少还剩下两个未用点的阶乘矩。它不超过 \(\E X^s\)，因为
+\(X^s\) 中被省略的项非负。
+
+对每个陪集选取一个因子轮换。逐点地，就相应的返回而言
+\(X\le\log|C_Q(Y)|+\log2\)。由 \(L^s\) 中的三角不等式以及刚在每个奇偶性陪集中得到的界，即得 \eqref{eq:highmoment}。
+\end{proof}
+
+\begin{lemma}[解析比较]\label{lem:analyticmoments}
+对每个素数 \(p\ge10^4\)，记 \(\lambda=\log p\)，有
+\[
+          U_4(p)<24\lambda^5,\qquad L_1(p)>0.45\lambda^2.
+\]
+\end{lemma}
+
+\begin{proof}
+设 \(\lambda=\log p>9\)。在 \(\mathcal P_p\)-支撑的整数集合上，给 \(d\) 赋概率
+\(1/(Z(p)d)\)。\(d\) 的各个素指数相互独立。素数 \(r\) 处的指数取值为 \(a\ge0\) 的概率为 \((1-1/r)r^{-a}\)。于是
+\(U_s(p)/Z(p)\) 是 \(W=\log d\) 的 \(s\) 阶矩。其矩母函数为
+\[
+   \E e^{tW}
+      =\prod_{r\le p}\frac{1-r^{-1}}{1-r^{t-1}}
+       \qquad (t<1),
+\]
+其中由 \(r\le p\) 索引的乘积与求和，在本小节中都取遍素数。展开对数得到累积量，即 \(\log\E e^{tW}\) 在零点的导数，
+\[
+       \kappa_j=\sum_{r\le p}(\log r)^j
+                      \sum_{a\ge1}a^{j-1}r^{-a}.
+\]
+我们把 \(a=1\) 的求和项与 \(a\ge2\) 的项分开估计。Rosser 和 Schoenfeld
+\cite[(3.24), (3.29), (3.32)]{rosser} 在本文用到的范围内给出
+\[
+  \sum_{r\le p}\frac{\log r}{r}<\lambda,\qquad
+  \vartheta(t)=\sum_{r\le t}\log r <1.017t,\qquad
+  Z(p)<2\lambda
+\]
+对 \(2\le j\le4\)，取
+\(f(t)=(\log t)^{j-1}/t\)。分部求和把
+\(\sum_{r\le p}(\log r)^j/r\) 写成
+\(\vartheta(p)f(p)-\int_1^p\vartheta(t)f'(t)\,dt\)。
+导数在 \(e^{j-1}\) 之前非负。舍去该部分，并在剩余的积分上用 \(\vartheta(t)\) 的界，得到
+\[
+  \sum_{r\le p}\frac{(\log r)^j}{r}
+  \le 1.017\left(p f(p)
+           -\int_{e^{j-1}}^p t f'(t)\,dt\right)
+  =1.017\left(\frac{\lambda^j}{j}
+               +\frac{(j-1)^{j-1}}{j}\right).
+\]
+最后一式可由分部积分及对 \(f(t)\) 积分得到。
+
+对 \(a\ge2\) 且 \(r\le1000\) 的项，\(j=1,2,3,4\) 的已认证界分别为 \(1,3,10,56\)。对 \(r>1000\)，\(a=2\) 处的项至多为
+\(8/r^2\)，相邻项之比至多为 \((3/2)^3/r\)。因此内层和至多为
+\(9/r^2\)。其余贡献至多为 \(9\int_{1000}^{\infty}(\log t)^j/t^2\,dt\)，这是通过与一个递减函数在
+\(1000\) 以上所有整数上的和作比较得到的。为计算该积分，记
+\(I_j(x)=\int_x^\infty (\log t)^j/t^2\,dt\)。
+分部积分给出
+\(I_j(x)=(\log x)^j/x+jI_{j-1}(x)\)，其中
+\(I_0(x)=1/x\)。利用 \(\log 1000<7\)，\(a\ge2\) 的总贡献分别小于 \(2,5,25,150\)。
+
+在 \(\lambda>9\) 时综合这些估计，得到
+\[
+ \kappa_1<1.25\lambda,\quad
+ \kappa_2<0.61\lambda^2,\quad
+ \kappa_3<0.40\lambda^3,\quad
+ \kappa_4<0.30\lambda^4 .
+\]
+把累积量母函数的指数在零点求导四次，得到
+\[
+ \E W^4=\kappa_4+4\kappa_1\kappa_3+3\kappa_2^2
+                +6\kappa_1^2\kappa_2+\kappa_1^4
+             <12\lambda^4 .
+\]
+因此 \(U_4(p)<24\lambda^5\)。至于下界，\((\log t)/t\) 在 \(t\ge3\) 时递减，故
+\[
+ L_1(p)\ge\int_3^{p-1}\frac{\log t}{t}\,dt-\log 2
+          >\frac{\lambda^2}{2}-3>0.45\lambda^2 .
+\]
+中间的严格不等式可利用
+\(\log(p-1)\ge\lambda-2/p\) 以及 \(p\ge10^4\) 时的 \(2\lambda/p<1\)。
+\end{proof}
+
+\begin{proposition}[排除至少为 53 的素数]\label{prop:prime53}
+设 \(G\) 为有限反齐性群，且在既不同构于 \(1\) 也不同构于 \(S_3\) 的有限反齐性群中阶最小。
+设 \(p=\max\pi(G)\)。
+则 \(p<53\)。
+\end{proposition}
+
+\begin{proof}
+假定 \(p\ge53\)。
+若 \(p\ge137\)，引理~\ref{lem:rational} 表明 \(G\) 的某个合成因子是 \(A_n\) 且 \(n\ge p\)。
+存在一个主因子是该单群的直幂。于是某个商 \(Q\) 有正规子群 \(N=A_n^h\)。对 \(53\le p\le131\)，取命题~\ref{prop:homogeneous} 中的 \(Q\)
+与 \(N\)，从而 \(h\ge2\) 且 \(n\ge p\)。
+
+设 \(Y\) 在 \(Q\) 中均匀分布。对该商应用引理~\ref{lem:uppermoments}
+与 \ref{lem:altmoments}。
+对于下表中 \(s=4\) 的各行，我们改用 Jensen 不等式结合
+\eqref{eq:firstmoment}，其中第一行还包含因子 \(3/2\)。对 \(s=6\) 我们使用
+\eqref{eq:highmoment}。最后一列是所得下界与 \(U_s(p)\) 之比的下界（向下取整）。附录~\ref{sec:loground}
+给出舍入步骤并检验这些严格不等式。
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+素数范围 & 素数个数 & \(s\) & 最小比值\\
+\midrule
+\(53\le p\le131\) & 17 & 4 & \(1.083713\)\\
+\(137\le p\le317\) & 34 & 6 & \(1.003880\)\\
+\(331\le p<10^4\) & 1163 & 4 & \(1.008604\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+每个比值都超过 \(1\)，这与这些范围内的 \eqref{eq:momentupper} 矛盾。
+
+若 \(p\ge10^4\)，引理~\ref{lem:analyticmoments} 与 Jensen 不等式给出
+\[
+ \E[(\log |C_Q(Y)|)^4] >0.45^4(\log p)^8
+       >24(\log p)^5>U_4(p).
+\]
+中间的严格不等式用到 \(\log p>9\) 以及
+\(0.45^4\cdot9^3>24\)。这与 \eqref{eq:momentupper} 矛盾，从而完成排除。
+\end{proof}
